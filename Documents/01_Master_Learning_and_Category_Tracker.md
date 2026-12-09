@@ -1,9 +1,9 @@
 # 01 — Master Learning & Category Tracker
-**Reconciled Date:** December 8, 2026 | **Total LeetCode Solved:** `158` (`94` Recent + `64` Historical)
+**Reconciled Date:** December 9, 2026 | **Total LeetCode Solved:** `159` (`96` Recent + `63` Historical)
 
 ---
 
-## 1. Pattern-by-Pattern LeetCode Inventory (128 DSA + 30 SQL)
+## 1. Pattern-by-Pattern LeetCode Inventory (129 DSA + 30 SQL)
 
 ### A. Grid & Graph Traversal (5 Problems)
 | ID | Problem | Diff | Recency | Sub-Pattern | Post Status |
@@ -25,10 +25,10 @@
 | 125 | Valid Palindrome | Easy | Recent (Dec 03) | Converging String Palindrome | Published (#34) |
 | 977 | Squares of a Sorted Array | Easy | Recent (Refreshed Dec 03) | Converging Absolute-Value Merge | Published (#35) |
 | 283 | Move Zeroes | Easy | Recent (Dec 07) | Read/Write In-Place Zero Partition | Published (#36) |
-| 3936 | Minimum Swaps to Move Zeros to End | Easy | **Recent (Re-solved Dec 08)** | Converging Two-Pointer Swap Zero Partition | **Draft Ready (#37 — Today)** |
-| 189 | Rotate Array | Med | Historical (Relearn) | Three-Step Reversal | **Next in Batch (#38 — Relearn)** |
-| 31 | Next Permutation | Med | Recent | Pivot + Suffix Reversal | **Batch Candidate (#39)** |
-| 3884 | First Matching Character From Both Ends | Easy | **Recent (Added Dec 08)** | Converging Mirrored-Index String Scan | Basic Warm-up (Skip Standalone) |
+| 3936 | Minimum Swaps to Move Zeros to End | Easy | Recent (Dec 08) | Converging Two-Pointer Swap Zero Partition | Published (#37) |
+| 189 | Rotate Array | Med | **Recent (Refreshed Dec 09)** | Three-Step In-Place Reversal | **Draft Ready (#38 — Today)** |
+| 31 | Next Permutation | Med | Recent | Pivot + Suffix Reversal | **Next in Batch (#39 Capstone)** |
+| 3884 | First Matching Character From Both Ends | Easy | Recent (Added Dec 08) | Converging Mirrored-Index String Scan | Basic Warm-up (Skip Standalone) |
 | 344 | Reverse String | Easy | Historical (Relearn) | Converging In-Place Reversal | Warm-up (Skip Standalone) |
 | 26 | Remove Duplicates from Sorted Array | Easy | Recent | Read/Write In-Place Deduplication | Published (#7) |
 | 88 | Merge Sorted Array | Easy | Recent | Reverse Three-Pointer Merge | Published (#8) |
@@ -96,12 +96,13 @@
 | 150 | Evaluate Reverse Polish Notation | Med | Recent | Postfix Expression Stack | Post Candidate |
 | 155 | Min Stack | Med | Recent | Auxiliary Min-Tracking Stack | Post Candidate |
 
-### H. Trees & Trie Design (6 Problems)
+### H. Trees, Trie & Range Query Design (7 Problems)
 | ID | Problem | Diff | Recency | Sub-Pattern | Post Status |
 |---:|---|---|---|---|---|
-| 226 | Invert Binary Tree | Easy | **Recent (Added Dec 08)** | Recursive/BFS Left-Right Subtree Swap | **Post Candidate (Trees & Design)** |
+| 226 | Invert Binary Tree | Easy | Recent (Added Dec 08) | Recursive/BFS Left-Right Subtree Swap | Post Candidate (Trees & Design) |
 | 112 | Path Sum | Easy | Recent | Root-to-Leaf DFS | Post Candidate (Trees & Design) |
 | 208 | Implement Trie (Prefix Tree) | Med | Recent (Added Dec 07) | Prefix Tree Node & Search Design | Post Candidate (Trees & Design) |
+| 307 | Range Sum Query - Mutable | Med | **Recent (Added Dec 09)** | Segment Tree / Fenwick Tree Point Update & Range Sum | **Post Candidate (Trees & Design)** |
 | 572 | Subtree of Another Tree | Easy | Historical (Relearn) | Structural Tree Matching | Relearn & Post Candidate |
 | 297 | Serialize and Deserialize Binary Tree | Hard | Historical (Relearn) | Preorder/BFS Tree Codec | Relearn & Post Candidate |
 | 968 | Binary Tree Cameras | Hard | Recent | Postorder Greedy State DP | Post Candidate |

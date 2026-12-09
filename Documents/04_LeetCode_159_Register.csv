@@ -1,5 +1,7 @@
 ID,Title,Difficulty,Domain,Primary_Pattern,Sub_Pattern,Recency_Status,Post_Eligibility,Notes
-3936,Minimum Swaps to Move Zeros to End,Easy,DSA,Two Pointers,Converging Two-Pointer Swap Zero Partition,Recent (<= LC 125 + Re-solved Dec 08),Post Eligible,Accepted & Draft Ready for DSA #37 (Dec 08 — Today)
+189,Rotate Array,Med.,DSA,Arrays / Two Pointers,Three-Step Array Reversal,"Recent (Refreshed Dec 09, 2026)",Post Eligible,Accepted (Refreshed Dec 09) & Draft Ready for DSA #38 (Today)
+307,Range Sum Query - Mutable,Med.,DSA,Trees / Range Query Design,Segment Tree / Fenwick Tree Point Update & Range Sum,Recent (Added Dec 09),Post Eligible,"New Addition (Dec 09) — Trees, Trie & Range Query Design Batch"
+3936,Minimum Swaps to Move Zeros to End,Easy,DSA,Two Pointers,Converging Two-Pointer Swap Zero Partition,Recent (<= LC 125 + Re-solved Dec 08),Post Eligible,Published (#37 — Dec 08)
 226,Invert Binary Tree,Easy,DSA,Trees / Trie Design,Recursive/BFS Left-Right Subtree Swap,Recent (Added Dec 08),Post Eligible,New Addition (Dec 08) — Trees & Design Batch
 3884,First Matching Character From Both Ends,Easy,DSA,Two Pointers,Converging Mirrored-Index String Scan,Recent (Added Dec 08),Basic Warmup (Skip Standalone Post),New Addition (Dec 08) — Symmetric Two-Pointer Warm-up
 19,Remove Nth Node From End of List,Med.,DSA,Linked Lists,Fixed-Gap Two Pointers,"Recent (Refreshed Dec 07, 2026)",Post Eligible,Refreshed in Recent Submissions — Linked Lists Batch (#51)
@@ -97,7 +99,6 @@ ID,Title,Difficulty,Domain,Primary_Pattern,Sub_Pattern,Recency_Status,Post_Eligi
 3847,Find the Score Difference in a Game,Med.,DSA,Simulation,Turn-Based Game Score Simulation,Historical (2025 — Relearn Needed),Post Eligible After Relearn,Bring back when pattern batch requires
 258,Add Digits,Easy,DSA,Math / Number Theory,Digital Root Modulo 9,Historical (2025 — Relearn Needed),Basic Warmup (Skip Standalone Post),Bring back when pattern batch requires
 344,Reverse String,Easy,DSA,Two Pointers,Converging In-Place Array Reversal,Historical (2025 — Relearn Needed),Post Eligible After Relearn,Bring back when pattern batch requires
-189,Rotate Array,Med.,DSA,Arrays / Two Pointers,Three-Step Array Reversal,Historical (2025 — Relearn Needed),Post Eligible After Relearn,Bring back when pattern batch requires
 217,Contains Duplicate,Easy,DSA,Hashing / Frequency,Seen Set Duplicate Check,Historical (2025 — Relearn Needed),Basic Warmup (Skip Standalone Post),Bring back when pattern batch requires
 69,Sqrt(x),Easy,DSA,Binary Search,Integer Square Root Binary Search,Historical (2025 — Relearn Needed),Post Eligible After Relearn,Bring back when pattern batch requires
 167,Two Sum II - Input Array Is Sorted,Med.,DSA,Two Pointers,Converging Sorted Array Pair Sum,Historical (Refreshed & Published #29),Post Eligible After Relearn,"Published (#29 — Nov 26, Historical Refreshed)"

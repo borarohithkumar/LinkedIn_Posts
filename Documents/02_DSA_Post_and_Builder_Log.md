@@ -1,37 +1,37 @@
 # 02 — DSA Post & Builder's Log
-**Last Updated:** December 8, 2026 | **Published Count:** `36` DSA Posts + `1` Builder's Log
+**Last Updated:** December 9, 2026 | **Published Count:** `37` DSA Posts + `1` Builder's Log
 
 ---
 
-## 1. Ready-to-Publish Draft: DSA Journey #37 (Today — Dec 08)
+## 1. Ready-to-Publish Draft: DSA Journey #38 (Today — Dec 09)
 
 ```text
-𝐃𝐒𝐀 𝐉𝐨𝐮𝐫𝐧𝐞𝐲 #𝟑𝟕 — 𝐌𝐢𝐧𝐢𝐦𝐮𝐦 𝐒𝐰𝐚𝐩𝐬 𝐭𝐨 𝐌𝐨𝐯𝐞 𝐙𝐞𝐫𝐨𝐬 𝐭𝐨 𝐄𝐧𝐝 (𝐋𝐞𝐞𝐭𝐂𝐨𝐝𝐞 𝟑𝟗𝟑𝟔)
+𝐃𝐒𝐀 𝐉𝐨𝐮𝐫𝐧𝐞𝐲 #𝟑𝟖 — 𝐑𝐨𝐭𝐚𝐭𝐞 𝐀𝐫𝐫𝐚𝐲 (𝐋𝐞𝐞𝐭𝐂𝐨𝐝𝐞 𝟏𝟖𝟗)
 
-Continuing our Two Pointers series right after Move Zeroes, this problem shifts the goal from modifying the array in-place to counting the minimum number of swaps needed to push all zeroes to the end.
+Continuing our Two Pointers series, Rotate Array shows how converging boundary pointers can perform an in-place cyclic shift without allocating an auxiliary array.
 
-Because any two elements can be swapped directly, we don't need to simulate every shift—we only need to pair each misplaced zero on the left with a misplaced non-zero element on the right.
+Using an extra array copies elements into shifted indices in O(n) space, while shifting one step at a time takes O(n × k) time. Reversing targeted array segments in-place solves the rotation in linear time and constant auxiliary space.
 
-𝐌𝐲 𝐀𝐩𝐩𝐫𝐨𝐚𝐜𝐡: 𝐂𝐎𝐍𝐕𝐄𝐑𝐆𝐈𝐍𝐆 𝐓𝐖𝐎-𝐏𝐎𝐈𝐍𝐓𝐄𝐑 𝐏𝐀𝐈𝐑𝐈𝐍𝐆
+𝐌𝐲 𝐀𝐩𝐩𝐫𝐨𝐚𝐜𝐡: 𝐓𝐇𝐑𝐄𝐄-𝐒𝐓𝐄𝐏 𝐈𝐍-𝐏𝐋𝐀𝐂𝐄 𝐓𝐖𝐎-𝐏𝐎𝐈𝐍𝐓𝐄𝐑 𝐑𝐄𝐕𝐄𝐑𝐒𝐀𝐋
 
-🔹 𝐈𝐧𝐢𝐭𝐢𝐚𝐥𝐢𝐳𝐞 𝐨𝐩𝐩𝐨𝐬𝐢𝐭𝐞-𝐞𝐧𝐝 𝐩𝐨𝐢𝐧𝐭𝐞𝐫𝐬: Place `left` at index `0` and `right` at `len(nums) - 1`.
+🔹 𝐍𝐨𝐫𝐦𝐚𝐥𝐢𝐳𝐞 𝐭𝐡𝐞 𝐫𝐨𝐭𝐚𝐭𝐢𝐨𝐧 𝐜𝐨𝐮𝐧𝐭: Reduce `k` using `k %= n` (and exit early if `n < 2` or `k == 0`) since rotating by `n` steps restores the original array.
 
-🔹 𝐒𝐤𝐢𝐩 𝐚𝐥𝐫𝐞𝐚𝐝𝐲-𝐩𝐨𝐬𝐢𝐭𝐢𝐨𝐧𝐞𝐝 𝐞𝐥𝐞𝐦𝐞𝐧𝐭𝐬: Advance `left` forward over non-zero values until it lands on a `0`, and move `right` backward over trailing `0`s until it lands on a non-zero value.
+🔹 𝐑𝐞𝐯𝐞𝐫𝐬𝐞 𝐭𝐡𝐞 𝐞𝐧𝐭𝐢𝐫𝐞 𝐚𝐫𝐫𝐚𝐲: Use a converging two-pointer helper `reverse(0, n - 1)` to bring the trailing `k` elements to the front in reversed order.
 
-🔹 𝐂𝐨𝐮𝐧𝐭 𝐞𝐚𝐜𝐡 𝐦𝐢𝐬𝐩𝐥𝐚𝐜𝐞𝐝 𝐩𝐚𝐢𝐫: Whenever `left < right`, one swap resolves both positions simultaneously—increment `swaps` and move both pointers inward until they cross.
+🔹 𝐑𝐞𝐬𝐭𝐨𝐫𝐞 𝐛𝐨𝐭𝐡 𝐩𝐚𝐫𝐭𝐢𝐭𝐢𝐨𝐧𝐬' 𝐨𝐫𝐝𝐞𝐫: Reverse the first `k` elements (`reverse(0, k - 1)`) and then reverse the remaining `n - k` elements (`reverse(k, n - 1)`) to place every element in its exact rotated position.
 
-𝐓𝐡𝐞 𝐊𝐞𝐲 𝐎𝐛𝐬𝐞𝐫𝐯𝐚𝐭𝐢𝐨𝐧: Every swap between the leftmost zero and the rightmost non-zero element places two elements into their final regions at once, guaranteeing the minimum possible number of swaps in a single linear pass.
+𝐓𝐡𝐞 𝐊𝐞𝐲 𝐎𝐛𝐬𝐞𝐫𝐯𝐚𝐭𝐢𝐨𝐧: A right rotation by `k` steps simply swaps the prefix of length `n - k` with the suffix of length `k`. Reversing the whole array swaps the two blocks globally, and reversing each block individually undoes the internal reversal.
 
 𝐂𝐨𝐦𝐩𝐥𝐞𝐱𝐢𝐭𝐲 𝐀𝐧𝐚𝐥𝐲𝐬𝐢𝐬:
-• Time Complexity: O(n) — each element is visited at most once as the pointers converge.
-• Auxiliary Space: O(1) — only two index pointers and a swap counter are used.
+• Time Complexity: O(n) — each element is swapped at most twice across the three reversal passes.
+• Auxiliary Space: O(1) — all reversals occur in-place using two index pointers.
 
 #Python #DSA #LeetCode #TwoPointers #Arrays #ProblemSolving #Coding #LearningInPublic
 ```
 
 ---
 
-## 2. Media-Verified DSA Journey Publication Ledger (`#1` to `#37`)
+## 2. Media-Verified DSA Journey Publication Ledger (`#1` to `#38`)
 
 | Post # | Date | Problem / Exercise | Media File | Pattern Batch | Status |
 |---:|---|---|---|---|---|
@@ -70,8 +70,9 @@ Because any two elements can be swapped directly, we don't need to simulate ever
 | 33 | Dec 02 | LC 15 — 3Sum | `dsa33_20261202_154500.jpg` | Two Pointers | Published |
 | 34 | Dec 03 | LC 125 — Valid Palindrome | `dsa34` | Two Pointers | Published |
 | 35 | Dec 04 | LC 977 — Squares of a Sorted Array *(Refreshed)* | `dsa35` | Two Pointers | Published |
-| 36 | Dec 07 | LC 283 — Move Zeroes | `dsa36` | Two Pointers (Same-Direction) | **Published** |
-| **37** | **Dec 08** | **LC 3936 — Minimum Swaps to Move Zeros to End** | **Pending (`dsa37`)** | **Two Pointers (Zero Partition)** | **Accepted & Draft Ready (Today)** |
+| 36 | Dec 07 | LC 283 — Move Zeroes | `dsa36` | Two Pointers (Same-Direction) | Published |
+| 37 | Dec 08 | LC 3936 — Minimum Swaps to Move Zeros to End | `dsa37` | Two Pointers (Zero Partition) | **Published** |
+| **38** | **Dec 09** | **LC 189 — Rotate Array *(Refreshed)*** | **Pending (`dsa38`)** | **Two Pointers (In-Place Reversal)** | **Accepted & Draft Ready (Today)** |
 
 ---
 

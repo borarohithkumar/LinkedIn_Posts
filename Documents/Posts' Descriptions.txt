@@ -735,3 +735,20 @@ In #36, I moved zeroes while preserving the order of non-zero elements. Here, th
 Every zero found on the left must move to the end. Pairing it with a non-zero from the right fixes both positions in one swap, so counting these pairs gives the minimum. Since we only need the count, there's no need to modify 𝒏𝒖𝒎𝒔. The solution takes 𝐎(𝐧) 𝐭𝐢𝐦𝐞 and 𝐎(𝟏) 𝐚𝐮𝐱𝐢𝐥𝐢𝐚𝐫𝐲 𝐬𝐩𝐚𝐜𝐞.
 
 #Python #DSA #LeetCode #TwoPointers #ProblemSolving #Coding #LearningInPublic
+
+Rohith Kumar:
+𝐃𝐒𝐀 𝐉𝐨𝐮𝐫𝐧𝐞𝐲 #𝟑𝟖 — 𝐑𝐨𝐭𝐚𝐭𝐞 𝐀𝐫𝐫𝐚𝐲 (𝐋𝐞𝐞𝐭𝐂𝐨𝐝𝐞 𝟏𝟖𝟗)
+
+A right rotation seems to require shifting elements one by one. But can we rotate the array 𝐢𝐧-𝐩𝐥𝐚𝐜𝐞 𝐮𝐬𝐢𝐧𝐠 𝐣𝐮𝐬𝐭 𝐭𝐡𝐫𝐞𝐞 𝐫𝐞𝐯𝐞𝐫𝐬𝐚𝐥𝐬?
+
+𝐌𝐲 𝐀𝐩𝐩𝐫𝐨𝐚𝐜𝐡: 𝐓𝐇𝐑𝐄𝐄-𝐒𝐓𝐄𝐏 𝐓𝐖𝐎-𝐏𝐎𝐈𝐍𝐓𝐄𝐑 𝐑𝐄𝐕𝐄𝐑𝐒𝐀𝐋
+
+🔹 𝐍𝐨𝐫𝐦𝐚𝐥𝐢𝐳𝐞: Reduce 𝒌 using 𝒌 %= 𝒏. If 𝒏 < 2 or 𝒌 == 0, no rotation is needed.
+
+🔹 𝐑𝐞𝐯𝐞𝐫𝐬𝐞 𝐭𝐡𝐞 𝐞𝐧𝐭𝐢𝐫𝐞 𝐚𝐫𝐫𝐚𝐲: Call 𝒓𝒆𝒗𝒆𝒓𝒔𝒆(0, 𝒏 - 1) to bring the last 𝒌 elements to the front, temporarily reversing their order.
+
+🔹 𝐑𝐞𝐬𝐭𝐨𝐫𝐞 𝐨𝐫𝐝𝐞𝐫: Reverse the first 𝒌 elements using 𝒓𝒆𝒗𝒆𝒓𝒔𝒆(0, 𝒌 - 1), then the remaining elements using 𝒓𝒆𝒗𝒆𝒓𝒔𝒆(𝒌, 𝒏 - 1).
+
+The key is Reversing the entire array swaps the order of the two partitions; reversing each partition individually restores their original internal order. With just three in-place, linear passes, we achieve 𝐎(𝐧) 𝐭𝐢𝐦𝐞 and 𝐎(𝟏) 𝐚𝐮𝐱𝐢𝐥𝐢𝐚𝐫𝐲 𝐬𝐩𝐚𝐜𝐞.
+
+#Python #DSA #LeetCode #TwoPointers #ProblemSolving #Coding #LearningInPublic
