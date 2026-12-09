@@ -1,19 +1,19 @@
 # 03 — Pattern Batch Roadmap (1-Post-Per-Day Non-Random Execution Plan)
-**Active Batch:** Batch 1 — Two Pointers (`#29 LC 167` -> ... -> `#36 LC 283` -> `#37 LC 3936` -> `#38 LC 189` -> `#39 LC 31`)
+**Active Batch:** Batch 1 — Two Pointers (`#29 LC 167` -> ... -> `#37 LC 3936` -> `#38 LC 189` -> `#39 LC 31`)
 
 ---
 
 ## How Batching Works
 We complete and publish **one cohesive algorithmic pattern at a time**, strictly **1 problem per day** (never combining two problems into a single day's post). Each batch mixes:
-1. Strong problems from your **Recent 94** list,
-2. High-value problems from your **Historical 64** list (refreshed for fluency), and
+1. Strong problems from your **Recent 96** list,
+2. High-value problems from your **Historical 63** list (refreshed for fluency), and
 3. Matching **Local Termux/Interview exercises** (with framed or original statements).
 
 ---
 
 ## Ordered 1-Per-Day Execution Queue
 
-### Batch 1: Two Pointers (ACTIVE NOW)
+### Batch 1: Two Pointers (ACTIVE NOW — 1 Post Left to Complete Batch!)
 * **#29 — LC 167:** Two Sum II *(Converging pointers on sorted array)* — **Published (Nov 26)**
 * **#30 — LC 881:** Boats to Save People *(Sort + converging greedy pairing)* — **Published (Nov 27)**
 * **#31 — LC 11:** Container With Most Water *(Converging greedy area)* — **Published (Nov 30)**
@@ -22,9 +22,9 @@ We complete and publish **one cohesive algorithmic pattern at a time**, strictly
 * **#34 — LC 125:** Valid Palindrome *(Converging in-place string palindrome)* — **Published (Dec 03)**
 * **#35 — LC 977:** Squares of a Sorted Array *(Refreshed — converging magnitude merge)* — **Published (Dec 04)**
 * **#36 — LC 283:** Move Zeroes *(Read/write same-direction zero partition)* — **Published (Dec 07)**
-* **#37 — LC 3936:** Minimum Swaps to Move Zeros to End *(Converging two-pointer swap zero partition)* — **Draft Ready (Today — Dec 08)**
-* **#38 — LC 189:** Rotate Array *(Historical refresh — three-step in-place reversal)* — **Next Up**
-* **#39 — LC 31:** Next Permutation *(Pivot + suffix reversal — Batch 1 Capstone)*
+* **#37 — LC 3936:** Minimum Swaps to Move Zeros to End *(Converging two-pointer swap zero partition)* — **Published (Dec 08)**
+* **#38 — LC 189:** Rotate Array *(Refreshed Dec 09 — three-step in-place reversal)* — **Draft Ready (Today — Dec 09)**
+* **#39 — LC 31:** Next Permutation *(Pivot + suffix reversal — Batch 1 Capstone)* — **Next Up**
 
 ### Batch 2: Sliding Window & Substring/Subarray Patterns (1 Per Day)
 * **#40 — LC 3:** Longest Substring Without Repeating Characters *(Variable window + last-seen map)*
@@ -36,7 +36,7 @@ We complete and publish **one cohesive algorithmic pattern at a time**, strictly
 * **#44 — LC 128:** Longest Consecutive Sequence *(O(n) sequence start set expansion)*
 * **#45 — LC 347:** Top K Frequent Elements *(Frequency map + bucket sort / heap)*
 * **#46 — LC 3692:** Majority Frequency Characters *(Frequency-bucket grouping)*
-* **#47 — LC 36:** Valid Sudoku *(Newly solved Dec 07 — row/col/3x3 box HashSet validation)*
+* **#47 — LC 36:** Valid Sudoku *(Row/col/3x3 box HashSet validation)*
 * **#48 — LC 169:** Majority Element *(Historical refresh — Boyer-Moore Majority Vote)*
 
 ### Batch 4: Linked Lists — Pointer Manipulation (1 Per Day)
@@ -53,41 +53,42 @@ We complete and publish **one cohesive algorithmic pattern at a time**, strictly
 * **#57 — LC 150:** Evaluate Reverse Polish Notation *(Postfix expression stack)*
 * **#58 — LC 155:** Min Stack *(O(1) auxiliary state tracking)*
 
-### Batch 6: Trees & Trie Design — DFS, Prefix Trees & Postorder Greedy (1 Per Day)
-* **#59 — LC 226:** Invert Binary Tree *(Newly solved Dec 08 — recursive/BFS subtree swap)*
+### Batch 6: Trees, Trie & Range Query Design (1 Per Day)
+* **#59 — LC 226:** Invert Binary Tree *(Recursive/BFS subtree swap)*
 * **#60 — LC 112:** Path Sum *(Root-to-leaf DFS)*
-* **#61 — LC 208:** Implement Trie (Prefix Tree) *(Newly solved Dec 07 — prefix tree node design)*
-* **#62 — LC 572:** Subtree of Another Tree *(Historical refresh — structural tree matching)*
-* **#63 — LC 297:** Serialize and Deserialize Binary Tree *(Historical refresh — preorder/BFS codec)*
-* **#64 — LC 968:** Binary Tree Cameras *(Hard postorder greedy state DP)*
+* **#61 — LC 208:** Implement Trie (Prefix Tree) *(Prefix tree node design)*
+* **#62 — LC 307:** Range Sum Query - Mutable *(Newly solved Dec 09 — Segment Tree / Fenwick Tree range queries)*
+* **#63 — LC 572:** Subtree of Another Tree *(Historical refresh — structural tree matching)*
+* **#64 — LC 297:** Serialize and Deserialize Binary Tree *(Historical refresh — preorder/BFS codec)*
+* **#65 — LC 968:** Binary Tree Cameras *(Hard postorder greedy state DP)*
 
 ### Batch 7: Backtracking — Decision Trees & Pruning (1 Per Day)
-* **#65 — LC 17:** Letter Combinations of a Phone Number *(Combinatorial mapping DFS)*
-* **#66 — LC 78 & LC 90 (1/day):** Subsets -> Subsets II *(Power set & sorted deduplication)*
-* **#67 — LC 39 & LC 40 (1/day):** Combination Sum I -> Combination Sum II
-* **#68 — LC 46 & LC 47 (1/day):** Permutations I -> Permutations II
-* **#69 — LC 51:** N-Queens *(Hard constraint pruning)*
+* **#66 — LC 17:** Letter Combinations of a Phone Number *(Combinatorial mapping DFS)*
+* **#67 — LC 78 & LC 90 (1/day):** Subsets -> Subsets II *(Power set & sorted deduplication)*
+* **#68 — LC 39 & LC 40 (1/day):** Combination Sum I -> Combination Sum II
+* **#69 — LC 46 & LC 47 (1/day):** Permutations I -> Permutations II
+* **#70 — LC 51:** N-Queens *(Hard constraint pruning)*
 
 ### Batch 8: Dynamic Programming — 1D, Knapsack, Subsequence & 2D Grid/String (1 Per Day)
-* **#70 — LC 70 & LC 746 (1/day):** Climbing Stairs -> Min Cost Climbing Stairs *(1D staircase DP)*
-* **#71 — LC 198:** House Robber *(1D take/skip DP)*
-* **#72 — LC 416:** Partition Equal Subset Sum *(0/1 knapsack boolean subset sum)*
-* **#73 — LC 494:** Target Sum *(0/1 knapsack subset sum count)*
-* **#74 — LC 139:** Word Break *(1D prefix segmentation DP)*
-* **#75 — LC 322:** Coin Change *(Refreshed Dec 02 — unbounded knapsack min coins)*
-* **#76 — LC 300:** Longest Increasing Subsequence *(Historical refresh — subsequence DP)*
-* **#77 — LC 152:** Maximum Product Subarray *(Historical refresh — min/max state DP)*
-* **#78 — LC 62:** Unique Paths *(2D grid combinatorial DP)*
-* **#79 — LC 64:** Minimum Path Sum *(2D grid min-cost DP)*
-* **#80 — LC 72:** Edit Distance *(2D string Levenshtein DP)*
-* **#81 — LC 877:** Stone Game *(Interval DP / math parity)*
+* **#71 — LC 70 & LC 746 (1/day):** Climbing Stairs -> Min Cost Climbing Stairs *(1D staircase DP)*
+* **#72 — LC 198:** House Robber *(1D take/skip DP)*
+* **#73 — LC 416:** Partition Equal Subset Sum *(0/1 knapsack boolean subset sum)*
+* **#74 — LC 494:** Target Sum *(0/1 knapsack subset sum count)*
+* **#75 — LC 139:** Word Break *(1D prefix segmentation DP)*
+* **#76 — LC 322:** Coin Change *(Refreshed Dec 02 — unbounded knapsack min coins)*
+* **#77 — LC 300:** Longest Increasing Subsequence *(Historical refresh — subsequence DP)*
+* **#78 — LC 152:** Maximum Product Subarray *(Historical refresh — min/max state DP)*
+* **#79 — LC 62:** Unique Paths *(2D grid combinatorial DP)*
+* **#80 — LC 64:** Minimum Path Sum *(2D grid min-cost DP)*
+* **#81 — LC 72:** Edit Distance *(2D string Levenshtein DP)*
+* **#82 — LC 877:** Stone Game *(Interval DP / math parity)*
 
 ### Batch 9: Heaps, Sorting & Local Infosys/TCS Capstones (1 Per Day)
-* **#82 — LC 215:** Kth Largest Element in an Array *(Min-Heap / Quickselect)*
-* **#83 — LC 295:** Find Median from Data Stream *(Historical refresh — Two Heaps)*
-* **#84 — Termux `infosys_medium.py`:** Max Subarray Sum with K Swaps *(Original prompt — Two Heaps + Subarray)*
-* **#85 — LC 912 & Termux `tcs12.py` (1/day):** Merge Sort -> Adjacent Swap / Inversion Count
-* **#86 — Termux `infosys_hard.py`:** Min Parity-Matched Difference *(Original prompt — Sorting + Grouping)*
+* **#83 — LC 215:** Kth Largest Element in an Array *(Min-Heap / Quickselect)*
+* **#84 — LC 295:** Find Median from Data Stream *(Historical refresh — Two Heaps)*
+* **#85 — Termux `infosys_medium.py`:** Max Subarray Sum with K Swaps *(Original prompt — Two Heaps + Subarray)*
+* **#86 — LC 912 & Termux `tcs12.py` (1/day):** Merge Sort -> Adjacent Swap / Inversion Count
+* **#87 — Termux `infosys_hard.py`:** Min Parity-Matched Difference *(Original prompt — Sorting + Grouping)*
 
 ### Batch 10: Remaining Greedy, Matrix, Bit Manipulation, Palindromes & Number Theory (1 Per Day)
 * **Greedy:** `LC 455`, `LC 860`, `LC 2144`, `LC 2244`, `LC 55` *(Historical refresh)*
