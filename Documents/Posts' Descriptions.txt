@@ -805,3 +805,24 @@ A substring doesn't need to contain identical characters to become one. We're al
 𝒎𝒂𝒙_𝒇𝒓𝒆𝒒 is intentionally never decremented, even when the actual maximum frequency in the window changes. This is safe because we only need the maximum window length, not to keep every intermediate window valid. Avoiding frequency-map rescans gives us 𝐎(𝐧) 𝐭𝐢𝐦𝐞 and 𝐎(𝚺) 𝐚𝐮𝐱𝐢𝐥𝐢𝐚𝐫𝐲 𝐬𝐩𝐚𝐜𝐞 (at most 26 entries for uppercase English letters).
 
 #Python #DSA #LeetCode #SlidingWindow #HashMap #ProblemSolving #Coding #LearningInPublic
+
+Rohith Kumar:
+𝐃𝐒𝐀 𝐉𝐨𝐮𝐫𝐧𝐞𝐲 #𝟒𝟐 — 𝐒𝐮𝐛𝐚𝐫𝐫𝐚𝐲𝐬 𝐰𝐢𝐭𝐡 𝐊 𝐃𝐢𝐟𝐟𝐞𝐫𝐞𝐧𝐭 𝐈𝐧𝐭𝐞𝐠𝐞𝐫𝐬 (𝐋𝐞𝐞𝐭𝐂𝐨𝐝𝐞 𝟗𝟗𝟐 — 𝐇𝐚𝐫𝐝)
+
+How do we count subarrays with exactly 𝒌 distinct integers without juggling three pointer boundaries?
+
+This was the Medium-level question (among Easy, Medium, and Hard) in an off-campus interview for an 8 LPA role at 𝐇𝐚𝐬𝐡𝐞𝐝𝐈𝐧 𝐛𝐲 𝐃𝐞𝐥𝐨𝐢𝐭𝐭𝐞.
+
+I first tried the direct three-pointer approach, but managing the boundaries and frequency counts quickly became unintuitive. The breakthrough was a 𝐬𝐞𝐭-𝐝𝐢𝐟𝐟𝐞𝐫𝐞𝐧𝐜𝐞 𝐢𝐝𝐞𝐚: subarrays with at most 𝒌 - 1 distinct integers form a subset of those with at most 𝒌. Subtracting their counts leaves exactly 𝒌: 𝒂𝒕𝑴𝒐𝒔𝒕(𝒌) - 𝒂𝒕𝑴𝒐𝒔𝒕(𝒌 - 1)
+
+𝐌𝐲 𝐀𝐩𝐩𝐫𝐨𝐚𝐜𝐡: 𝐀𝐓𝐌𝐎𝐒𝐓-𝐊 𝐒𝐋𝐈𝐃𝐈𝐍𝐆 𝐖𝐈𝐍𝐃𝐎𝐖
+
+🔹 𝐃𝐞𝐟𝐢𝐧𝐞 𝐚𝐧 𝒂𝒕𝑴𝒐𝒔𝒕(𝒌) 𝐡𝐞𝐥𝐩𝐞𝐫: Count all subarrays containing at most 𝒌 distinct integers using a variable sliding window and a frequency map.
+
+🔹 𝐄𝐱𝐩𝐚𝐧𝐝 & 𝐬𝐡𝐫𝐢𝐧𝐤 𝐭𝐡𝐞 𝐰𝐢𝐧𝐝𝐨𝐰: As 𝒓𝒊𝒈𝒉𝒕 advances, reduce the remaining distinct allowance whenever a new value enters. While the allowance becomes negative, move 𝒍𝒆𝒇𝒕 forward, restoring one allowance whenever an element's frequency drops to 0.
+
+🔹 𝐂𝐨𝐮𝐧𝐭 𝐯𝐚𝐥𝐢𝐝 𝐬𝐮𝐛𝐚𝐫𝐫𝐚𝐲𝐬: Once the window contains at most 𝒌 distinct integers, every subarray ending at 𝒓𝒊𝒈𝒉𝒕 and starting anywhere from 𝒍𝒆𝒇𝒕 to 𝒓𝒊𝒈𝒉𝒕 is valid. Add 𝒓𝒊𝒈𝒉𝒕 - 𝒍𝒆𝒇𝒕 + 1 to the count.
+
+Running the helper twice takes 𝐎(𝐧) 𝐚𝐯𝐞𝐫𝐚𝐠𝐞 𝐭𝐢𝐦𝐞. Removing zero-frequency entries keeps the frequency map to 𝐎(𝐤) 𝐚𝐮𝐱𝐢𝐥𝐢𝐚𝐫𝐲 𝐬𝐩𝐚𝐜𝐞.
+
+#Python #DSA #HashedInByDeloitte #LeetCode #SlidingWindow #HashMap #InterviewPrep #ProblemSolving #Coding #LearningInPublic

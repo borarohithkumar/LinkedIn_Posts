@@ -313,3 +313,25 @@ Verified Code: class Solution:
                 l += 1
             max_len = max(max_len, r - l + 1)
         return max_len
+
+File : dsa42_20261216_155756.jpg | Date: 16 Dec 2026, 15:57 | Difficulty: Hard
+Verified Code: class Solution:
+    def atMost(self, nums, k):
+        l, cnt = 0, 0
+        freq = {}
+        for r in range(len(nums)):
+            if nums[r] not in freq:
+                freq[nums[r]] = 0
+            if freq[nums[r]] == 0:
+                k -= 1
+            freq[nums[r]] += 1 
+            while k < 0:
+                freq[nums[l]] -= 1
+                if freq[nums[l]] == 0:
+                    k += 1
+                    del freq[nums[l]]
+                l += 1
+            cnt += r - l + 1
+        return cnt
+    def subarraysWithKDistinct(self, nums, k):
+        return self.atMost(nums, k) - self.atMost(nums, k - 1)
