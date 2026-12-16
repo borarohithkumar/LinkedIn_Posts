@@ -287,3 +287,15 @@ Verified Code: class Solution:
             nums[l], nums[r] = nums[r], nums[l]
             l += 1
             r -= 1
+
+File : dsa40_20261211_151004.jpg | Date: 11 Dec 2026, 15:10 | Difficulty: Medium
+Verified Code: class Solution:
+    def lengthOfLongestSubstring(self, s: str) -> int:
+        l, m = 0, 0
+        seen = {}
+        for r, ch in enumerate(s):
+            if ch in seen and seen[ch] >= l:
+                l = seen[ch] + 1
+            seen[ch] = r
+            m = max(m, r - l + 1)
+        return m

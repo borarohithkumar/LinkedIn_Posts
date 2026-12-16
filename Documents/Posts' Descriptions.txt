@@ -771,3 +771,20 @@ Honestly, this was one of the most unintuitive problems I've worked through so f
 A non-increasing suffix is already in its largest arrangement. Swapping the pivot with its smallest greater successor, then reversing the suffix, produces the immediate next permutation in 𝐎(𝐧) 𝐭𝐢𝐦𝐞 and 𝐎(𝟏) 𝐚𝐮𝐱𝐢𝐥𝐢𝐚𝐫𝐲 𝐬𝐩𝐚𝐜𝐞.
 
 #Python #DSA #LeetCode #TwoPointers #ProblemSolving #Coding #LearningInPublic
+
+Rohith Kumar:
+𝐃𝐒𝐀 𝐉𝐨𝐮𝐫𝐧𝐞𝐲 #𝟒𝟎 — 𝐋𝐨𝐧𝐠𝐞𝐬𝐭 𝐒𝐮𝐛𝐬𝐭𝐫𝐢𝐧𝐠 𝐖𝐢𝐭𝐡𝐨𝐮𝐭 𝐑𝐞𝐩𝐞𝐚𝐭𝐢𝐧𝐠 𝐂𝐡𝐚𝐫𝐚𝐜𝐭𝐞𝐫𝐬 (𝐋𝐞𝐞𝐭𝐂𝐨𝐝𝐞 𝟑)
+
+What if a duplicate didn't require shrinking the window one character at a time? By tracking each character's last-seen index, we can jump the left boundary straight past its previous occurrence.
+
+𝐌𝐲 𝐀𝐩𝐩𝐫𝐨𝐚𝐜𝐡: 𝐕𝐀𝐑𝐈𝐀𝐁𝐋𝐄 𝐒𝐋𝐈𝐃𝐈𝐍𝐆 𝐖𝐈𝐍𝐃𝐎𝐖 + 𝐋𝐀𝐒𝐓-𝐒𝐄𝐄𝐍 𝐈𝐍𝐃𝐄𝐗 𝐌𝐀𝐏
+
+🔹 𝐄𝐱𝐩𝐚𝐧𝐝 𝐭𝐡𝐞 𝐫𝐢𝐠𝐡𝐭 𝐛𝐨𝐮𝐧𝐝𝐚𝐫𝐲: Iterate 𝒓 across the string while maintaining a hash map 𝒔𝒆𝒆𝒏 that stores the most recent index of each character.
+
+🔹 𝐒𝐤𝐢𝐩 𝐢𝐧-𝐰𝐢𝐧𝐝𝐨𝐰 𝐝𝐮𝐩𝐥𝐢𝐜𝐚𝐭𝐞𝐬: If the current character already exists in 𝒔𝒆𝒆𝒏 at an index >= 𝒍, move 𝒍 directly to 𝒔𝒆𝒆𝒏[𝒄𝒉] + 1 to exclude its previous occurrence from the window.
+
+🔹 𝐔𝐩𝐝𝐚𝐭𝐞 𝐭𝐡𝐞 𝐦𝐚𝐩 & 𝐦𝐚𝐱 𝐥𝐞𝐧𝐠𝐭𝐡: Record 𝒔𝒆𝒆𝒏[𝒄𝒉] = 𝒓 and update the best length using 𝒎𝒂𝒙(𝒎, 𝒓 - 𝒍 + 1).
+
+The 𝒔𝒆𝒆𝒏[𝒄𝒉] >= 𝒍 check is crucial: it ignores stale occurrences outside the current window, allowing 𝒍 to move only forward without deleting old entries from the map. Each character is processed once, giving 𝐎(𝐧) 𝐚𝐯𝐞𝐫𝐚𝐠𝐞 𝐭𝐢𝐦𝐞; the map stores at most 𝒎𝒊𝒏(𝒏, Σ) distinct characters, giving 𝐎(𝐦𝐢𝐧(𝐧, Σ)) 𝐚𝐮𝐱𝐢𝐥𝐢𝐚𝐫𝐲 𝐬𝐩𝐚𝐜𝐞.
+
+#Python #DSA #LeetCode #SlidingWindow #HashMap #ProblemSolving #Coding #LearningInPublic
