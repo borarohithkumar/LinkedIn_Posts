@@ -752,3 +752,22 @@ A right rotation seems to require shifting elements one by one. But can we rotat
 The key is Reversing the entire array swaps the order of the two partitions; reversing each partition individually restores their original internal order. With just three in-place, linear passes, we achieve 𝐎(𝐧) 𝐭𝐢𝐦𝐞 and 𝐎(𝟏) 𝐚𝐮𝐱𝐢𝐥𝐢𝐚𝐫𝐲 𝐬𝐩𝐚𝐜𝐞.
 
 #Python #DSA #LeetCode #TwoPointers #ProblemSolving #Coding #LearningInPublic
+
+Rohith Kumar:
+𝐃𝐒𝐀 𝐉𝐨𝐮𝐫𝐧𝐞𝐲 #𝟑𝟗 — 𝐍𝐞𝐱𝐭 𝐏𝐞𝐫𝐦𝐮𝐭𝐚𝐭𝐢𝐨𝐧 (𝐋𝐞𝐞𝐭𝐂𝐨𝐝𝐞 𝟑𝟏)
+
+Next Permutation asks to find the smallest arrangement strictly greater than the current one. How can we do it 𝐢𝐧-𝐩𝐥𝐚𝐜𝐞 𝐰𝐢𝐭𝐡𝐨𝐮𝐭 𝐠𝐞𝐧𝐞𝐫𝐚𝐭𝐢𝐧𝐠 𝐞𝐯𝐞𝐫𝐲 𝐩𝐞𝐫𝐦𝐮𝐭𝐚𝐭𝐢𝐨𝐧?
+
+Honestly, this was one of the most unintuitive problems I've worked through so far 😅.
+
+𝐌𝐲 𝐀𝐩𝐩𝐫𝐨𝐚𝐜𝐡: 𝐏𝐈𝐕𝐎𝐓 𝐒𝐂𝐀𝐍 + 𝐒𝐔𝐂𝐂𝐄𝐒𝐒𝐎𝐑 𝐒𝐖𝐀𝐏 + 𝐒𝐔𝐅𝐅𝐈𝐗 𝐑𝐄𝐕𝐄𝐑𝐒𝐀𝐋
+
+🔹 𝐅𝐢𝐧𝐝 𝐭𝐡𝐞 𝐩𝐢𝐯𝐨𝐭: Scan backward from 𝒏 - 2 while 𝒏𝒖𝒎𝒔[𝒊] >= 𝒏𝒖𝒎𝒔[𝒊 + 1]. The first index where this condition breaks is the rightmost position that can be increased.
+
+🔹 𝐅𝐢𝐧𝐝 𝐭𝐡𝐞 𝐬𝐮𝐜𝐜𝐞𝐬𝐬𝐨𝐫: If a pivot exists (𝒊 >= 0), scan backward from 𝒏 - 1 to find the first element greater than 𝒏𝒖𝒎𝒔[𝒊], then swap them. Since the suffix is non-increasing, this rightmost greater element is the smallest value that can replace the pivot.
+
+🔹 𝐑𝐞𝐯𝐞𝐫𝐬𝐞 𝐭𝐡𝐞 𝐬𝐮𝐟𝐟𝐢𝐱: Use converging two pointers (𝒍 = 𝒊 + 1, 𝒓 = 𝒏 - 1) to reverse the suffix into ascending order. If no pivot exists (𝒊 == -1), this reverses the entire array, wrapping the largest permutation back to the smallest.
+
+A non-increasing suffix is already in its largest arrangement. Swapping the pivot with its smallest greater successor, then reversing the suffix, produces the immediate next permutation in 𝐎(𝐧) 𝐭𝐢𝐦𝐞 and 𝐎(𝟏) 𝐚𝐮𝐱𝐢𝐥𝐢𝐚𝐫𝐲 𝐬𝐩𝐚𝐜𝐞.
+
+#Python #DSA #LeetCode #TwoPointers #ProblemSolving #Coding #LearningInPublic
