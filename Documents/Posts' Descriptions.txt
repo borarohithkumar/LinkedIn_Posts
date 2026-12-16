@@ -788,3 +788,20 @@ What if a duplicate didn't require shrinking the window one character at a time?
 The 𝒔𝒆𝒆𝒏[𝒄𝒉] >= 𝒍 check is crucial: it ignores stale occurrences outside the current window, allowing 𝒍 to move only forward without deleting old entries from the map. Each character is processed once, giving 𝐎(𝐧) 𝐚𝐯𝐞𝐫𝐚𝐠𝐞 𝐭𝐢𝐦𝐞; the map stores at most 𝒎𝒊𝒏(𝒏, Σ) distinct characters, giving 𝐎(𝐦𝐢𝐧(𝐧, Σ)) 𝐚𝐮𝐱𝐢𝐥𝐢𝐚𝐫𝐲 𝐬𝐩𝐚𝐜𝐞.
 
 #Python #DSA #LeetCode #SlidingWindow #HashMap #ProblemSolving #Coding #LearningInPublic
+
+Rohith Kumar:
+𝐃𝐒𝐀 𝐉𝐨𝐮𝐫𝐧𝐞𝐲 #𝟒𝟏 — 𝐋𝐨𝐧𝐠𝐞𝐬𝐭 𝐑𝐞𝐩𝐞𝐚𝐭𝐢𝐧𝐠 𝐂𝐡𝐚𝐫𝐚𝐜𝐭𝐞𝐫 𝐑𝐞𝐩𝐥𝐚𝐜𝐞𝐦𝐞𝐧𝐭 (𝐋𝐞𝐞𝐭𝐂𝐨𝐝𝐞 𝟒𝟐𝟒)
+
+A substring doesn't need to contain identical characters to become one. We're allowed to replace up to 𝒌 characters—but how do we find the longest substring we can turn into a single repeating character?
+
+𝐌𝐲 𝐀𝐩𝐩𝐫𝐨𝐚𝐜𝐡: 𝐍𝐎𝐍-𝐒𝐇𝐑𝐈𝐍𝐊𝐈𝐍𝐆 𝐒𝐋𝐈𝐃𝐈𝐍𝐆 𝐖𝐈𝐍𝐃𝐎𝐖 + 𝐌𝐀𝐗 𝐅𝐑𝐄𝐐𝐔𝐄𝐍𝐂𝐘 𝐓𝐑𝐀𝐂𝐊𝐈𝐍𝐆
+
+🔹 𝐄𝐱𝐩𝐚𝐧𝐝 𝐚𝐧𝐝 𝐜𝐨𝐮𝐧𝐭: Advance 𝒓 across the string, incrementing 𝒇𝒓𝒆𝒒[𝒔[𝒓]] and updating 𝒎𝒂𝒙_𝒇𝒓𝒆𝒒 = 𝒎𝒂𝒙(𝒎𝒂𝒙_𝒇𝒓𝒆𝒒, 𝒇𝒓𝒆𝒒[𝒔[𝒓]]).
+
+🔹 𝐀𝐝𝐣𝐮𝐬𝐭 𝐭𝐡𝐞 𝐥𝐞𝐟𝐭 𝐛𝐨𝐮𝐧𝐝𝐚𝐫𝐲: If (𝒓 - 𝒍 + 1) - 𝒎𝒂𝒙_𝒇𝒓𝒆𝒒 > 𝒌, decrement 𝒇𝒓𝒆𝒒[𝒔[𝒍]] and advance 𝒍 by one. Using a single 𝒊𝒇 instead of a 𝒘𝒉𝒊𝒍𝒆 ensures the window never shrinks in size.
+
+🔹 𝐔𝐩𝐝𝐚𝐭𝐞 𝐭𝐡𝐞 𝐦𝐚𝐱 𝐥𝐞𝐧𝐠𝐭𝐡: Update 𝒎𝒂𝒙_𝒍𝒆𝒏 = 𝒎𝒂𝒙(𝒎𝒂𝒙_𝒍𝒆𝒏, 𝒓 - 𝒍 + 1) after the possible left-boundary shift.
+
+𝒎𝒂𝒙_𝒇𝒓𝒆𝒒 is intentionally never decremented, even when the actual maximum frequency in the window changes. This is safe because we only need the maximum window length, not to keep every intermediate window valid. Avoiding frequency-map rescans gives us 𝐎(𝐧) 𝐭𝐢𝐦𝐞 and 𝐎(𝚺) 𝐚𝐮𝐱𝐢𝐥𝐢𝐚𝐫𝐲 𝐬𝐩𝐚𝐜𝐞 (at most 26 entries for uppercase English letters).
+
+#Python #DSA #LeetCode #SlidingWindow #HashMap #ProblemSolving #Coding #LearningInPublic
