@@ -15,9 +15,40 @@ GPT_BRANCH="temp_for_chatgpt"
 # --- Helpers ---
 read_multiline() {
     local prompt_msg="$1"
-    echo -e "\n\033[1;36m$prompt_msg\033[0m" >/dev/tty
-    echo -e "\033[0;90m(Paste content below. When finished, press Enter and then Ctrl+D)\033[0m" >/dev/tty
-    cat </dev/tty
+    local tmp_paste
+    tmp_paste=$(mktemp)
+
+    while true; do
+        echo -e "\n\033[1;36m$prompt_msg\033[0m" >/dev/tty
+        echo -e "\033[0;90m(Paste content below. When finished, press Enter and then Ctrl+D)\033[0m" >/dev/tty
+        cat </dev/tty > "$tmp_paste"
+
+        if [[ ! -s "$tmp_paste" ]]; then
+            echo -e "\033[1;33mInput was empty. Please paste again.\033[0m" >/dev/tty
+            continue
+        fi
+
+        read -r -p "Use this pasted content? [Y = yes / r = re-paste / e = edit in nvim]: " confirm_paste </dev/tty
+        case "$confirm_paste" in
+            ""|[Yy])
+                cat "$tmp_paste"
+                rm -f "$tmp_paste"
+                return 0
+                ;;
+            [Rr])
+                echo "Cleared. Paste again:" >/dev/tty
+                ;;
+            [Ee])
+                nvim "$tmp_paste" </dev/tty >/dev/tty
+                cat "$tmp_paste"
+                rm -f "$tmp_paste"
+                return 0
+                ;;
+            *)
+                echo "Invalid option." >/dev/tty
+                ;;
+        esac
+    done
 }
 
 append_block() {
@@ -186,7 +217,7 @@ DIRTY_FILES=$(git status --porcelain | grep -vE '^\?\? [^/]+\.zip$' || true)
 if [[ -n "$DIRTY_FILES" ]]; then
     echo -e "\033[1;31mError: Working tree has uncommitted changes:\033[0m"
     echo "$DIRTY_FILES"
-    echo "Commit or stash them before running dsa-sync."
+    echo "Commit or stash them before running sync.sh."
     exit 1
 fi
 
@@ -195,7 +226,7 @@ run_single_post_sync() {
     git switch "$MAIN_BRANCH"
 
     # ==========================================================================
-    # STEP 1: Resolve Tracker Zip, Replace/Add Files, Delete Outdated & Remove Zip
+    # STEP 1: Extract Tracker Zip, Replace/Add Files & Clean Up Outdated/Zip
     # ==========================================================================
     echo -e "\n\033[1;32m===> Step 1: Tracker .zip update\033[0m"
     resolve_file "$REPO_DIR" "*.zip" "tracker .zip archive" "yes"
@@ -204,9 +235,11 @@ run_single_post_sync() {
     if [[ -z "$ZIP_FILE" ]]; then
         echo "  Skipped tracker .zip update."
     else
-        echo "  Processing archive: $(basename "$ZIP_FILE")"
+        echo "  Extracting archive: $(basename "$ZIP_FILE")"
         TMP_DIR=$(mktemp -d)
         unzip -q "$ZIP_FILE" -d "$TMP_DIR"
+
+        NEW_ADDED_FILES=()
 
         while IFS= read -r -d '' extracted_file; do
             base_name=$(basename "$extracted_file")
@@ -225,7 +258,7 @@ run_single_post_sync() {
                     echo "  Skipped: $base_name"
                 fi
             else
-                echo -e "\n\033[1;33mNew file detected in zip:\033[0m $base_name"
+                echo -e "\n\033[1;33mNew/renamed file in zip:\033[0m $base_name"
                 read -r -p "Target subfolder [Enter for 'Documents', or '.' for repo root]: " sub_dir </dev/tty
                 if [[ -z "$sub_dir" ]]; then
                     dest_dir="$DOCS_DIR"
@@ -236,29 +269,53 @@ run_single_post_sync() {
                 fi
                 mkdir -p "$dest_dir"
                 cp -f "$extracted_file" "$dest_dir/$base_name"
-                echo "  Added: ${dest_dir#"$REPO_DIR/"}/$base_name"
-
-                read -r -p "Since '$base_name' is new, delete any existing outdated file? [y/n]: " del_ans </dev/tty
-                if [[ "$del_ans" =~ ^[Yy]$ ]]; then
-                    mapfile -t doc_files < <(find "$DOCS_DIR" -maxdepth 1 -type f | sed "s|^$REPO_DIR/||" | sort)
-                    echo "Files in Documents/:"
-                    for i in "${!doc_files[@]}"; do
-                        printf "  [%d] %s\n" "$((i + 1))" "${doc_files[$i]}"
-                    done
-                    read -r -p "Enter file number(s) to delete separated by spaces (or Enter to cancel): " del_indices </dev/tty
-                    for idx in $del_indices; do
-                        if [[ "$idx" =~ ^[0-9]+$ ]] && (( idx >= 1 && idx <= ${#doc_files[@]} )); then
-                            rm -f "$REPO_DIR/${doc_files[$((idx - 1))]}"
-                            echo "  Deleted outdated file: ${doc_files[$((idx - 1))]}"
-                        fi
-                    done
-                fi
+                added_rel="${dest_dir#"$REPO_DIR/"}/$base_name"
+                NEW_ADDED_FILES+=("$added_rel")
+                echo "  Added: $added_rel"
             fi
         done < <(find "$TMP_DIR" -type f -print0)
 
         rm -rf "$TMP_DIR"
-        rm -f "$ZIP_FILE"
-        echo "  Deleted zip archive: $(basename "$ZIP_FILE")"
+
+        # Clean up outdated renamed files (e.g. 04_LeetCode_159_Register.csv replaced by 160)
+        if [[ ${#NEW_ADDED_FILES[@]} -gt 0 ]]; then
+            echo -e "\n\033[1;33mNewly named file(s) added:\033[0m ${NEW_ADDED_FILES[*]}"
+            read -r -p "Delete any outdated file(s) in Documents/ (e.g., older register file)? [y/n]: " del_ans </dev/tty
+            if [[ "$del_ans" =~ ^[Yy]$ ]]; then
+                mapfile -t doc_files < <(find "$DOCS_DIR" -maxdepth 1 -type f | sed "s|^$REPO_DIR/||" | sort)
+                echo "Current files in Documents/:"
+                for i in "${!doc_files[@]}"; do
+                    printf "  [%d] %s\n" "$((i + 1))" "${doc_files[$i]}"
+                done
+                read -r -p "Enter file number(s) to delete separated by spaces (or Enter to cancel): " del_indices </dev/tty
+                for idx in $del_indices; do
+                    if [[ "$idx" =~ ^[0-9]+$ ]] && (( idx >= 1 && idx <= ${#doc_files[@]} )); then
+                        rm -f "$REPO_DIR/${doc_files[$((idx - 1))]}"
+                        echo "  Deleted outdated file: ${doc_files[$((idx - 1))]}"
+                    fi
+                done
+            fi
+        fi
+
+        # Ask before deleting the extracted zip (and any remaining zips)
+        read -r -p "Delete extracted zip archive '$(basename "$ZIP_FILE")'? [Y/n]: " del_zip_ans </dev/tty
+        if [[ -z "$del_zip_ans" || "$del_zip_ans" =~ ^[Yy]$ ]]; then
+            rm -f "$ZIP_FILE"
+            echo "  Deleted: $(basename "$ZIP_FILE")"
+        fi
+
+        mapfile -t leftover_zips < <(find "$REPO_DIR" -maxdepth 1 -type f -iname "*.zip" | sort)
+        if [[ ${#leftover_zips[@]} -gt 0 ]]; then
+            echo -e "\n\033[1;33mOther .zip file(s) still in $REPO_DIR:\033[0m"
+            for z in "${leftover_zips[@]}"; do
+                echo "  - $(basename "$z")"
+            done
+            read -r -p "Delete all remaining .zip files in $REPO_DIR? [y/N]: " del_all_zips </dev/tty
+            if [[ "$del_all_zips" =~ ^[Yy]$ ]]; then
+                rm -f "${leftover_zips[@]}"
+                echo "  Deleted remaining .zip file(s)."
+            fi
+        fi
     fi
 
     # ==========================================================================
@@ -329,11 +386,6 @@ run_single_post_sync() {
         git add -A
     fi
 
-    read -r -p "Need to manually edit any cherry-picked files before updating images_transcription.txt? [y/N]: " edit_cp </dev/tty
-    if [[ "$edit_cp" =~ ^[Yy]$ ]]; then
-        read -r -p "Make your edits in another terminal/editor, then press Enter to continue..." </dev/tty
-    fi
-
     echo -e "\n\033[1;32m===> Update Media/DSA/images_transcription.txt\033[0m"
     while [[ ! -f "$IMG_DESC_FILE" ]]; do
         echo -e "\033[1;33m$IMG_DESC_FILE does not exist yet.\033[0m" >/dev/tty
@@ -350,7 +402,6 @@ run_single_post_sync() {
         IMG_DATE=$(date "+%d %b %Y, %H:%M")
     fi
 
-    # Ask for problem difficulty level (no Runtime)
     DIFFICULTY=""
     while [[ -z "$DIFFICULTY" ]]; do
         read -r -p "Problem level — [1] Easy  [2] Medium  [3] Hard: " lvl_input </dev/tty
@@ -395,7 +446,7 @@ run_single_post_sync() {
     echo -e "\033[1;32mDone with DSA #$DSA_NUM! Repo is clean on '$MAIN_BRANCH'.\033[0m"
 }
 
-# --- Main Loop (supports catching up on multiple backlog screenshots cleanly) ---
+# --- Main Loop ---
 while true; do
     run_single_post_sync
 
