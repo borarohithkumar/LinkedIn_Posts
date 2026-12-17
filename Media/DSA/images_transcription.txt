@@ -335,3 +335,16 @@ Verified Code: class Solution:
         return cnt
     def subarraysWithKDistinct(self, nums, k):
         return self.atMost(nums, k) - self.atMost(nums, k - 1)
+
+File : dsa43_20261217_124126.jpg | Date: 17 Dec 2026, 12:41 | Difficulty: Medium
+Verified Code: class Solution:
+    def longestConsecutive(self, nums: list[int]) -> int:
+        s = set(nums)
+        m = 0
+        for i in s:
+            if i - 1 not in s:
+                c = 1
+                while i + c in s:
+                    c += 1
+                m = max(m, c)
+        return m
