@@ -1,37 +1,37 @@
 # 02 — DSA Post & Builder's Log
-**Last Updated:** December 9, 2026 | **Published Count:** `37` DSA Posts + `1` Builder's Log
+**Last Updated:** December 17, 2026 | **Published Count:** `42` DSA Posts + `1` Builder's Log
 
 ---
 
-## 1. Ready-to-Publish Draft: DSA Journey #38 (Today — Dec 09)
+## 1. Ready-to-Publish Draft: DSA Journey #43 (Today — Dec 17 — Batch 3 Start)
 
 ```text
-𝐃𝐒𝐀 𝐉𝐨𝐮𝐫𝐧𝐞𝐲 #𝟑𝟖 — 𝐑𝐨𝐭𝐚𝐭𝐞 𝐀𝐫𝐫𝐚𝐲 (𝐋𝐞𝐞𝐭𝐂𝐨𝐝𝐞 𝟏𝟖𝟗)
+𝐃𝐒𝐀 𝐉𝐨𝐮𝐫𝐧𝐞𝐲 #𝟒𝟑 — 𝐋𝐨𝐧𝐠𝐞𝐬𝐭 𝐂𝐨𝐧𝐬𝐞𝐜𝐮𝐭𝐢𝐯𝐞 𝐒𝐞𝐪𝐮𝐞𝐧𝐜𝐞 (𝐋𝐞𝐞𝐭𝐂𝐨𝐝𝐞 𝟏𝟐𝟖)
 
-Continuing our Two Pointers series, Rotate Array shows how converging boundary pointers can perform an in-place cyclic shift without allocating an auxiliary array.
+Kicking off our Hashing, Frequency & Matrix Validation series with Longest Consecutive Sequence—finding the longest consecutive run in an unsorted array in O(n) time.
 
-Using an extra array copies elements into shifted indices in O(n) space, while shifting one step at a time takes O(n × k) time. Reversing targeted array segments in-place solves the rotation in linear time and constant auxiliary space.
+Sorting the array solves this easily in O(n log n) time, which misses the linear-time constraint. Converting the input to a hash set and expanding only from true sequence starts brings the solution down to linear average time.
 
-𝐌𝐲 𝐀𝐩𝐩𝐫𝐨𝐚𝐜𝐡: 𝐓𝐇𝐑𝐄𝐄-𝐒𝐓𝐄𝐏 𝐈𝐍-𝐏𝐋𝐀𝐂𝐄 𝐓𝐖𝐎-𝐏𝐎𝐈𝐍𝐓𝐄𝐑 𝐑𝐄𝐕𝐄𝐑𝐒𝐀𝐋
+𝐌𝐲 𝐀𝐩𝐩𝐫𝐨𝐚𝐜𝐡: 𝐇𝐀𝐒𝐇 𝐒𝐄𝐓 + 𝐒𝐄𝐐𝐔𝐄𝐍𝐂𝐄-𝐒𝐓𝐀𝐑𝐓 𝐄𝐗𝐏𝐀𝐍𝐒𝐈𝐎𝐍
 
-🔹 𝐍𝐨𝐫𝐦𝐚𝐥𝐢𝐳𝐞 𝐭𝐡𝐞 𝐫𝐨𝐭𝐚𝐭𝐢𝐨𝐧 𝐜𝐨𝐮𝐧𝐭: Reduce `k` using `k %= n` (and exit early if `n < 2` or `k == 0`) since rotating by `n` steps restores the original array.
+🔹 𝐃𝐞𝐝𝐮𝐩𝐥𝐢𝐜𝐚𝐭𝐞 𝐢𝐧𝐭𝐨 𝐚 𝐬𝐞𝐭: Convert `nums` into a hash set `s` for O(1) average membership checks and automatic duplicate removal.
 
-🔹 𝐑𝐞𝐯𝐞𝐫𝐬𝐞 𝐭𝐡𝐞 𝐞𝐧𝐭𝐢𝐫𝐞 𝐚𝐫𝐫𝐚𝐲: Use a converging two-pointer helper `reverse(0, n - 1)` to bring the trailing `k` elements to the front in reversed order.
+🔹 𝐈𝐝𝐞𝐧𝐭𝐢𝐟𝐲 𝐬𝐞𝐪𝐮𝐞𝐧𝐜𝐞 𝐬𝐭𝐚𝐫𝐭𝐬 𝐨𝐧𝐥𝐲: Iterate over the set `s`, and start counting only when `i - 1` is not in `s`—ensuring each consecutive chain is walked strictly from its smallest element.
 
-🔹 𝐑𝐞𝐬𝐭𝐨𝐫𝐞 𝐛𝐨𝐭𝐡 𝐩𝐚𝐫𝐭𝐢𝐭𝐢𝐨𝐧𝐬' 𝐨𝐫𝐝𝐞𝐫: Reverse the first `k` elements (`reverse(0, k - 1)`) and then reverse the remaining `n - k` elements (`reverse(k, n - 1)`) to place every element in its exact rotated position.
+🔹 𝐄𝐱𝐩𝐚𝐧𝐝 𝐟𝐨𝐫𝐰𝐚𝐫𝐝 & 𝐭𝐫𝐚𝐜𝐤 𝐭𝐡𝐞 𝐦𝐚𝐱: Increment `c` while `i + c` exists in `s`, updating `m = max(m, c)` after each sequence ends.
 
-𝐓𝐡𝐞 𝐊𝐞𝐲 𝐎𝐛𝐬𝐞𝐫𝐯𝐚𝐭𝐢𝐨𝐧: A right rotation by `k` steps simply swaps the prefix of length `n - k` with the suffix of length `k`. Reversing the whole array swaps the two blocks globally, and reversing each block individually undoes the internal reversal.
+𝐓𝐡𝐞 𝐊𝐞𝐲 𝐎𝐛𝐬𝐞𝐫𝐯𝐚𝐭𝐢𝐨𝐧: Two details keep the nested loop linear: checking `i - 1 not in s` skips every interior element of a chain, and iterating over `s` instead of `nums` avoids repeatedly restarting the same sequence on duplicate values.
 
 𝐂𝐨𝐦𝐩𝐥𝐞𝐱𝐢𝐭𝐲 𝐀𝐧𝐚𝐥𝐲𝐬𝐢𝐬:
-• Time Complexity: O(n) — each element is swapped at most twice across the three reversal passes.
-• Auxiliary Space: O(1) — all reversals occur in-place using two index pointers.
+• Time Complexity: O(n) average — each distinct number is checked at most twice (once by the outer loop and once during a forward chain expansion).
+• Auxiliary Space: O(n) — storing all unique elements in the hash set.
 
-#Python #DSA #LeetCode #TwoPointers #Arrays #ProblemSolving #Coding #LearningInPublic
+#Python #DSA #LeetCode #HashSet #Arrays #ProblemSolving #Coding #LearningInPublic
 ```
 
 ---
 
-## 2. Media-Verified DSA Journey Publication Ledger (`#1` to `#38`)
+## 2. Media-Verified DSA Journey Publication Ledger (`#1` to `#43`)
 
 | Post # | Date | Problem / Exercise | Media File | Pattern Batch | Status |
 |---:|---|---|---|---|---|
@@ -71,8 +71,15 @@ Using an extra array copies elements into shifted indices in O(n) space, while s
 | 34 | Dec 03 | LC 125 — Valid Palindrome | `dsa34` | Two Pointers | Published |
 | 35 | Dec 04 | LC 977 — Squares of a Sorted Array *(Refreshed)* | `dsa35` | Two Pointers | Published |
 | 36 | Dec 07 | LC 283 — Move Zeroes | `dsa36` | Two Pointers (Same-Direction) | Published |
-| 37 | Dec 08 | LC 3936 — Minimum Swaps to Move Zeros to End | `dsa37` | Two Pointers (Zero Partition) | **Published** |
-| **38** | **Dec 09** | **LC 189 — Rotate Array *(Refreshed)*** | **Pending (`dsa38`)** | **Two Pointers (In-Place Reversal)** | **Accepted & Draft Ready (Today)** |
+| 37 | Dec 08 | LC 3936 — Minimum Swaps to Move Zeros to End | `dsa37` | Two Pointers (Zero Partition) | Published |
+| 38 | Dec 09 | LC 189 — Rotate Array *(Refreshed)* | `dsa38` | Two Pointers (In-Place Reversal) | Published |
+| 39 | Dec 10 | LC 31 — Next Permutation | `dsa39` | Two Pointers (Batch 1 Capstone) | Published |
+| 40 | Dec 11 | LC 3 — Longest Substring Without Repeating Characters | `dsa40` | Sliding Window (Batch 2 Start) | Published |
+| 41 | Dec 14 | LC 424 — Longest Repeating Character Replacement *(Refreshed)* | `dsa41` | Sliding Window | Published |
+| 42 | Dec 16 | LC 992 — Subarrays with K Different Integers *(HashedIn Interview)* | `dsa42` | Sliding Window (Batch 2 Capstone) | **Published** |
+| **43** | **Dec 17** | **LC 128 — Longest Consecutive Sequence** | **Pending (`dsa43`)** | **Hashing / Frequency (Batch 3 Start)** | **Accepted & Draft Ready (Today)** |
+
+*(Note: Termux `tcs2.py` was skipped on Dec 17, so Batch 2 closed cleanly at `#42`.)*
 
 ---
 

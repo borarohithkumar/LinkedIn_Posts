@@ -1,5 +1,12 @@
 ID,Title,Difficulty,Domain,Primary_Pattern,Sub_Pattern,Recency_Status,Post_Eligibility,Notes
-189,Rotate Array,Med.,DSA,Arrays / Two Pointers,Three-Step Array Reversal,"Recent (Refreshed Dec 09, 2026)",Post Eligible,Accepted (Refreshed Dec 09) & Draft Ready for DSA #38 (Today)
+992,Subarrays with K Different Integers,Hard,DSA,Sliding Window,AtMost(K) - AtMost(K-1) Distinct Frequency Window,Recent (<= LC 125 + Re-solved Dec 16),Post Eligible,"Published (#42 — Dec 16 — HashedIn by Deloitte Off-Campus Interview, Medium slot)"
+424,Longest Repeating Character Replacement,Med.,DSA,Sliding Window,Variable Window + Max Frequency,"Recent (Refreshed Dec 14, 2026)",Post Eligible,Published (#41 — Dec 14)
+1109,Corporate Flight Bookings,Med.,DSA,Prefix Sum / Difference Array,Difference Array Range Addition + Prefix Sum,Recent (Surfaced Dec 17 — Audit vs 161/4143),Post Eligible,New Addition (Dec 17) — Audit Flag: 162 tracked IDs vs 161/4143 displayed on LeetCode (confirm Accepted status)
+31,Next Permutation,Med.,DSA,Arrays / Two Pointers,Pivot + Suffix Reversal Next Permutation,Recent (<= LC 125 + Re-solved Dec 10),Post Eligible,Published (#39 — Dec 10 — Batch 1 Capstone)
+493,Reverse Pairs,Hard,DSA,Sorting / Divide & Conquer,Modified Merge Sort Cross-Pair Counting,Recent (Surfaced Dec 17 — Audit vs 161/4143),Post Eligible,New Addition (Dec 17) — Audit Flag: 162 tracked IDs vs 161/4143 displayed on LeetCode (confirm Accepted status)
+315,Count of Smaller Numbers After Self,Hard,DSA,Sorting / Divide & Conquer,Modified Merge Sort Index Inversion / Fenwick Tree,Recent (Surfaced Dec 17 — Audit vs 161/4143),Post Eligible,New Addition (Dec 17) — Audit Flag: 162 tracked IDs vs 161/4143 displayed on LeetCode (confirm Accepted status)
+189,Rotate Array,Med.,DSA,Arrays / Two Pointers,Three-Step Array Reversal,"Recent (Refreshed Dec 09, 2026)",Post Eligible,Published (#38 — Dec 09)
+3,Longest Substring Without Repeating Characters,Med.,DSA,Sliding Window,Variable Window + Last-Seen HashMap,Recent (<= LC 125 + Re-solved Dec 11),Post Eligible,Published (#40 — Dec 11 — Batch 2 Start)
 307,Range Sum Query - Mutable,Med.,DSA,Trees / Range Query Design,Segment Tree / Fenwick Tree Point Update & Range Sum,Recent (Added Dec 09),Post Eligible,"New Addition (Dec 09) — Trees, Trie & Range Query Design Batch"
 3936,Minimum Swaps to Move Zeros to End,Easy,DSA,Two Pointers,Converging Two-Pointer Swap Zero Partition,Recent (<= LC 125 + Re-solved Dec 08),Post Eligible,Published (#37 — Dec 08)
 226,Invert Binary Tree,Easy,DSA,Trees / Trie Design,Recursive/BFS Left-Right Subtree Swap,Recent (Added Dec 08),Post Eligible,New Addition (Dec 08) — Trees & Design Batch
@@ -32,7 +39,6 @@ ID,Title,Difficulty,Domain,Primary_Pattern,Sub_Pattern,Recency_Status,Post_Eligi
 4,Median of Two Sorted Arrays,Hard,DSA,Binary Search,Partition Binary Search on Two Sorted Arrays,Recent (<= LC 125),Post Eligible,Published (#23 — Nov 18)
 74,Search a 2D Matrix,Med.,DSA,Binary Search,2D Matrix Binary Search,Recent (<= LC 125),Post Eligible,Published (#21 — Nov 16)
 206,Reverse Linked List,Easy,DSA,Linked Lists,Iterative/Recursive Pointer Reversal,Recent (<= LC 125),Post Eligible,Recent Active Set
-992,Subarrays with K Different Integers,Hard,DSA,Sliding Window,AtMost(K) - AtMost(K-1) Subarray Trick,Recent (<= LC 125),Post Eligible,Recent Active Set — Post Eligible
 2,Add Two Numbers,Med.,DSA,Linked Lists,Digit-by-Digit Carry Addition,Recent (<= LC 125),Post Eligible,Recent Active Set
 415,Add Strings,Easy,DSA,Strings / Math,Digit-by-Digit String Addition,Recent (<= LC 125),Post Eligible,Recent Active Set
 62,Unique Paths,Med.,DSA,Dynamic Programming,2D Grid Unique Paths,Recent (<= LC 125),Post Eligible,Recent Active Set
@@ -66,15 +72,13 @@ ID,Title,Difficulty,Domain,Primary_Pattern,Sub_Pattern,Recency_Status,Post_Eligi
 139,Word Break,Med.,DSA,Dynamic Programming,1D Prefix Segmentation Word Break,Recent (<= LC 125),Post Eligible,Recent Active Set
 509,Fibonacci Number,Easy,DSA,Dynamic Programming,1D Fibonacci State Transition,Recent (<= LC 125),Post Eligible,Recent Active Set
 150,Evaluate Reverse Polish Notation,Med.,DSA,Stack,Postfix Expression Evaluation,Recent (<= LC 125),Post Eligible,Recent Active Set
-128,Longest Consecutive Sequence,Med.,DSA,Hashing / Frequency,Sequence Start Set Expansion,Recent (<= LC 125),Post Eligible,Recent Active Set — Post Eligible
+128,Longest Consecutive Sequence,Med.,DSA,Hashing / Frequency,Sequence Start Set Expansion,Recent (<= LC 125 + Submitted Oct 17 / Posted Dec 17),Post Eligible,"Accepted (85/85, 48ms, 36.64MB — Oct 17) & Draft Ready for DSA #43 (Dec 17 — Batch 3 Start)"
 485,Max Consecutive Ones,Easy,DSA,Arrays / Linear Scan,Streak Counter,Recent (<= LC 125),Basic Warmup (Skip Standalone Post),Recent Active Set
-3,Longest Substring Without Repeating Characters,Med.,DSA,Sliding Window,Variable Window + Last-Seen HashMap,Recent (<= LC 125),Post Eligible,Recent Active Set — Post Eligible
 557,Reverse Words in a String III,Easy,DSA,Two Pointers / Strings,In-Place Word Reversal,Recent (<= LC 125),Post Eligible,Recent Active Set
 2149,Rearrange Array Elements by Sign,Med.,DSA,Arrays / Two Pointers,Sign-Parity Index Placement,Recent (<= LC 125),Post Eligible,Recent Active Set
 15,3Sum,Med.,DSA,Two Pointers,Sorting + Converging Triplet Sum,Recent (<= LC 125),Post Eligible,Published (#33 — Dec 02)
 146,LRU Cache,Med.,DSA,Design / Linked Lists,HashMap + Doubly Linked List LRU,Recent (<= LC 125),Post Eligible,Published (#1 — Oct 17)
 11,Container With Most Water,Med.,DSA,Two Pointers,Converging Greedy Container Width/Height,Recent (<= LC 125),Post Eligible,Published (#31 — Nov 30)
-31,Next Permutation,Med.,DSA,Arrays / Two Pointers,Pivot + Suffix Reversal Next Permutation,Recent (<= LC 125),Post Eligible,Recent Active Set
 704,Binary Search,Easy,DSA,Binary Search,Classic Binary Search,Recent (<= LC 125),Post Eligible,Recent Active Set — Post Eligible
 20,Valid Parentheses,Easy,DSA,Stack,Bracket Matching Stack,Recent (<= LC 125),Post Eligible,Recent Active Set
 141,Linked List Cycle,Easy,DSA,Linked Lists,Floyd's Fast & Slow Cycle Detection,Recent (<= LC 125),Post Eligible,Recent Active Set
@@ -116,7 +120,6 @@ ID,Title,Difficulty,Domain,Primary_Pattern,Sub_Pattern,Recency_Status,Post_Eligi
 54,Spiral Matrix,Med.,DSA,Matrix / Simulation,Four-Boundary Spiral Traversal,Historical (2025 — Relearn Needed),Post Eligible After Relearn,Bring back when pattern batch requires
 48,Rotate Image,Med.,DSA,Matrix / Simulation,Transpose + Row Reverse Rotation,Historical (2025 — Relearn Needed),Post Eligible After Relearn,Bring back when pattern batch requires
 300,Longest Increasing Subsequence,Med.,DSA,Dynamic Programming,Longest Increasing Subsequence,Historical (2025 — Relearn Needed),Post Eligible After Relearn,Bring back when pattern batch requires
-424,Longest Repeating Character Replacement,Med.,DSA,Sliding Window,Variable Window + Max Frequency,Historical (2025 — Relearn Needed),Post Eligible After Relearn,Bring back when pattern batch requires
 297,Serialize and Deserialize Binary Tree,Hard,DSA,Trees,Preorder/BFS Serialization & Deserialization,Historical (2025 — Relearn Needed),Post Eligible After Relearn,Bring back when pattern batch requires
 295,Find Median from Data Stream,Hard,DSA,Heaps,Two Heaps Running Median,Historical (2025 — Relearn Needed),Post Eligible After Relearn,Bring back when pattern batch requires
 1731,The Number of Employees Which Report to Each Employee,Easy,SQL,SQL,Relational Querying / Aggregation / Joins,Historical (2025 — Relearn Needed),SQL Track,Bring back when pattern batch requires

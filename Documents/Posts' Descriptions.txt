@@ -826,3 +826,20 @@ I first tried the direct three-pointer approach, but managing the boundaries and
 Running the helper twice takes 𝐎(𝐧) 𝐚𝐯𝐞𝐫𝐚𝐠𝐞 𝐭𝐢𝐦𝐞. Removing zero-frequency entries keeps the frequency map to 𝐎(𝐤) 𝐚𝐮𝐱𝐢𝐥𝐢𝐚𝐫𝐲 𝐬𝐩𝐚𝐜𝐞.
 
 #Python #DSA #HashedInByDeloitte #LeetCode #SlidingWindow #HashMap #InterviewPrep #ProblemSolving #Coding #LearningInPublic
+
+Rohith Kumar:
+𝐃𝐒𝐀 𝐉𝐨𝐮𝐫𝐧𝐞𝐲 #𝟒𝟑 — 𝐋𝐨𝐧𝐠𝐞𝐬𝐭 𝐂𝐨𝐧𝐬𝐞𝐜𝐮𝐭𝐢𝐯𝐞 𝐒𝐞𝐪𝐮𝐞𝐧𝐜𝐞 (𝐋𝐞𝐞𝐭𝐂𝐨𝐝𝐞 𝟏𝟐𝟖)
+
+Finding consecutive numbers sounds like a sorting problem. But sorting takes O(n log n)—so how can we find the longest consecutive run in an unsorted array in 𝐎(𝐧) 𝐭𝐢𝐦𝐞 𝐰𝐢𝐭𝐡𝐨𝐮𝐭 𝐬𝐨𝐫𝐭𝐢𝐧𝐠?
+
+𝐌𝐲 𝐀𝐩𝐩𝐫𝐨𝐚𝐜𝐡: 𝐇𝐀𝐒𝐇 𝐒𝐄𝐓 + 𝐒𝐄𝐐𝐔𝐄𝐍𝐂𝐄-𝐒𝐓𝐀𝐑𝐓 𝐄𝐗𝐏𝐀𝐍𝐒𝐈𝐎𝐍
+
+🔹 𝐃𝐞𝐝𝐮𝐩𝐥𝐢𝐜𝐚𝐭𝐞 𝐢𝐧𝐭𝐨 𝐚 𝐬𝐞𝐭: Convert 𝒏𝒖𝒎𝒔 into a hash set 𝒔 for O(1) average-time membership checks and automatic duplicate removal.
+
+🔹 𝐈𝐝𝐞𝐧𝐭𝐢𝐟𝐲 𝐬𝐞𝐪𝐮𝐞𝐧𝐜𝐞 𝐬𝐭𝐚𝐫𝐭𝐬: Iterate over 𝒔, starting a count only when 𝒊 - 1 is not in 𝒔. This ensures each consecutive sequence is expanded only from its smallest element.
+
+🔹 𝐄𝐱𝐩𝐚𝐧𝐝 𝐟𝐨𝐫𝐰𝐚𝐫𝐝 & 𝐭𝐫𝐚𝐜𝐤 𝐭𝐡𝐞 𝐦𝐚𝐱: Start 𝒄 = 1 and increment it while 𝒊 + 𝒄 exists in 𝒔. Once the sequence ends, update 𝒎 = 𝒎𝒂𝒙(𝒎, 𝒄).
+
+Although the expansion uses a nested loop, each sequence is traversed only once because we start only at its smallest element. This gives 𝐎(𝐧) 𝐚𝐯𝐞𝐫𝐚𝐠𝐞 𝐭𝐢𝐦𝐞 overall, with 𝐎(𝐧) 𝐚𝐮𝐱𝐢𝐥𝐢𝐚𝐫𝐲 𝐬𝐩𝐚𝐜𝐞 for the hash set.
+
+#Python #DSA #LeetCode #HashSet #ProblemSolving #Coding #LearningInPublic
