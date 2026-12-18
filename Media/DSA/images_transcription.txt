@@ -348,3 +348,20 @@ Verified Code: class Solution:
                     c += 1
                 m = max(m, c)
         return m
+
+File : dsa44_20261218_152947.jpg | Date: 18 Dec 2026, 15:29 | Difficulty: Medium
+Verified Code: class Solution:
+    def topKFrequent(self, nums: list[int], k: int) -> list[int]:
+        n = len(nums)
+        freq = {}
+        for i in nums:
+            freq[i] = freq.get(i, 0) + 1
+        bkts = [[] for _ in range(n + 1)]
+        for i, f in freq.items():
+            bkts[f].append(i)
+        op = []
+        for i in range(n, 0, -1):
+            for num in bkts[i]:
+                op.append(num)
+                if len(op) == k:
+                    return op

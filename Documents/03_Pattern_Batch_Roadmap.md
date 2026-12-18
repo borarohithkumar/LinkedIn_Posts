@@ -33,9 +33,9 @@ We complete and publish **one cohesive algorithmic pattern at a time**, strictly
 * *(Skipped: Termux `tcs2.py` — Dec 17)*
 
 ### Batch 3: Hashing, Frequency & Matrix Validation (ACTIVE NOW — 1 Per Day)
-* **#43 — LC 128:** Longest Consecutive Sequence *(O(n) sequence-start HashSet expansion)* — **Draft Ready (Today — Dec 17)**
-* **#44 — LC 347:** Top K Frequent Elements *(Frequency map + bucket sort / heap)* — **Next Up**
-* **#45 — LC 3692:** Majority Frequency Characters *(Historical refresh — frequency-bucket grouping)*
+* **#43 — LC 128:** Longest Consecutive Sequence *(O(n) sequence-start HashSet expansion)* — **Published (Dec 17)**
+* **#44 — LC 347:** Top K Frequent Elements *(Frequency map + frequency bucket sort — O(n))* — **Draft Ready (Today — Dec 18)**
+* **#45 — LC 3692:** Majority Frequency Characters *(Historical refresh — frequency-bucket grouping)* — **Next Up**
 * **#46 — LC 36:** Valid Sudoku *(Row/col/3x3 box HashSet validation)*
 * **#47 — LC 169:** Majority Element *(Historical refresh — Boyer-Moore Majority Vote)*
 

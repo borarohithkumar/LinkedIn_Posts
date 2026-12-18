@@ -1,37 +1,37 @@
 # 02 — DSA Post & Builder's Log
-**Last Updated:** December 17, 2026 | **Published Count:** `42` DSA Posts + `1` Builder's Log
+**Last Updated:** December 18, 2026 | **Published Count:** `43` DSA Posts + `1` Builder's Log
 
 ---
 
-## 1. Ready-to-Publish Draft: DSA Journey #43 (Today — Dec 17 — Batch 3 Start)
+## 1. Ready-to-Publish Draft: DSA Journey #44 (Today — Dec 18 — Batch 3)
 
 ```text
-𝐃𝐒𝐀 𝐉𝐨𝐮𝐫𝐧𝐞𝐲 #𝟒𝟑 — 𝐋𝐨𝐧𝐠𝐞𝐬𝐭 𝐂𝐨𝐧𝐬𝐞𝐜𝐮𝐭𝐢𝐯𝐞 𝐒𝐞𝐪𝐮𝐞𝐧𝐜𝐞 (𝐋𝐞𝐞𝐭𝐂𝐨𝐝𝐞 𝟏𝟐𝟖)
+𝐃𝐒𝐀 𝐉𝐨𝐮𝐫𝐧𝐞𝐲 #𝟒𝟒 — 𝐓𝐨𝐩 𝐊 𝐅𝐫𝐞𝐪𝐮𝐞𝐧𝐭 𝐄𝐥𝐞𝐦𝐞𝐧𝐭𝐬 (𝐋𝐞𝐞𝐭𝐂𝐨𝐝𝐞 𝟑𝟒𝟕)
 
-Kicking off our Hashing, Frequency & Matrix Validation series with Longest Consecutive Sequence—finding the longest consecutive run in an unsorted array in O(n) time.
+Continuing our Hashing, Frequency & Matrix Validation series with Top K Frequent Elements—returning the `k` most frequent values without sorting the entire frequency table or maintaining a heap.
 
-Sorting the array solves this easily in O(n log n) time, which misses the linear-time constraint. Converting the input to a hash set and expanding only from true sequence starts brings the solution down to linear average time.
+Sorting unique elements by frequency takes O(u log u) time (O(n log n) in the worst case), and a min-heap of size `k` takes O(n log k). Because no element can appear more than `n` times, indexing directly into frequency buckets brings the runtime down to linear O(n) time.
 
-𝐌𝐲 𝐀𝐩𝐩𝐫𝐨𝐚𝐜𝐡: 𝐇𝐀𝐒𝐇 𝐒𝐄𝐓 + 𝐒𝐄𝐐𝐔𝐄𝐍𝐂𝐄-𝐒𝐓𝐀𝐑𝐓 𝐄𝐗𝐏𝐀𝐍𝐒𝐈𝐎𝐍
+𝐌𝐲 𝐀𝐩𝐩𝐫𝐨𝐚𝐜𝐡: 𝐇𝐀𝐒𝐇 𝐌𝐀𝐏 + 𝐅𝐑𝐄𝐐𝐔𝐄𝐍𝐂𝐘 𝐁𝐔𝐂𝐊𝐄𝐓 𝐒𝐎𝐑𝐓
 
-🔹 𝐃𝐞𝐝𝐮𝐩𝐥𝐢𝐜𝐚𝐭𝐞 𝐢𝐧𝐭𝐨 𝐚 𝐬𝐞𝐭: Convert `nums` into a hash set `s` for O(1) average membership checks and automatic duplicate removal.
+🔹 𝐁𝐮𝐢𝐥𝐝 𝐚 𝐟𝐫𝐞𝐪𝐮𝐞𝐧𝐜𝐲 𝐦𝐚𝐩: Count occurrences of every value in `nums` using a hash map `freq`.
 
-🔹 𝐈𝐝𝐞𝐧𝐭𝐢𝐟𝐲 𝐬𝐞𝐪𝐮𝐞𝐧𝐜𝐞 𝐬𝐭𝐚𝐫𝐭𝐬 𝐨𝐧𝐥𝐲: Iterate over the set `s`, and start counting only when `i - 1` is not in `s`—ensuring each consecutive chain is walked strictly from its smallest element.
+🔹 𝐆𝐫𝐨𝐮𝐩 𝐞𝐥𝐞𝐦𝐞𝐧𝐭𝐬 𝐢𝐧𝐭𝐨 𝐟𝐫𝐞𝐪𝐮𝐞𝐧𝐜𝐲 𝐛𝐮𝐜𝐤𝐞𝐭𝐬: Create a bucket list `bkts` of size `n + 1`, where index `f` stores all distinct numbers that appear exactly `f` times.
 
-🔹 𝐄𝐱𝐩𝐚𝐧𝐝 𝐟𝐨𝐫𝐰𝐚𝐫𝐝 & 𝐭𝐫𝐚𝐜𝐤 𝐭𝐡𝐞 𝐦𝐚𝐱: Increment `c` while `i + c` exists in `s`, updating `m = max(m, c)` after each sequence ends.
+🔹 𝐂𝐨𝐥𝐥𝐞𝐜𝐭 𝐟𝐫𝐨𝐦 𝐡𝐢𝐠𝐡𝐞𝐬𝐭 𝐟𝐫𝐞𝐪𝐮𝐞𝐧𝐜𝐲 𝐝𝐨𝐰𝐧: Walk `bkts` backward from `n` down to `1`, appending each number to the output list and returning immediately once `len(op) == k`.
 
-𝐓𝐡𝐞 𝐊𝐞𝐲 𝐎𝐛𝐬𝐞𝐫𝐯𝐚𝐭𝐢𝐨𝐧: Two details keep the nested loop linear: checking `i - 1 not in s` skips every interior element of a chain, and iterating over `s` instead of `nums` avoids repeatedly restarting the same sequence on duplicate values.
+𝐓𝐡𝐞 𝐊𝐞𝐲 𝐎𝐛𝐬𝐞𝐫𝐯𝐚𝐭𝐢𝐨𝐧: Bounding frequencies to `[1, n]` turns frequency ranking into array indexing—letting us emit the top `k` elements in a single reverse scan with zero sorting comparisons.
 
 𝐂𝐨𝐦𝐩𝐥𝐞𝐱𝐢𝐭𝐲 𝐀𝐧𝐚𝐥𝐲𝐬𝐢𝐬:
-• Time Complexity: O(n) average — each distinct number is checked at most twice (once by the outer loop and once during a forward chain expansion).
-• Auxiliary Space: O(n) — storing all unique elements in the hash set.
+• Time Complexity: O(n) — one pass to count, one pass to place elements into buckets, and at most O(n) total work scanning backward across buckets and unique elements.
+• Auxiliary Space: O(n) — storing the frequency map and the `n + 1` bucket lists.
 
-#Python #DSA #LeetCode #HashSet #Arrays #ProblemSolving #Coding #LearningInPublic
+#Python #DSA #LeetCode #HashMap #BucketSort #Arrays #ProblemSolving #Coding #LearningInPublic
 ```
 
 ---
 
-## 2. Media-Verified DSA Journey Publication Ledger (`#1` to `#43`)
+## 2. Media-Verified DSA Journey Publication Ledger (`#1` to `#44`)
 
 | Post # | Date | Problem / Exercise | Media File | Pattern Batch | Status |
 |---:|---|---|---|---|---|
@@ -76,8 +76,9 @@ Sorting the array solves this easily in O(n log n) time, which misses the linear
 | 39 | Dec 10 | LC 31 — Next Permutation | `dsa39` | Two Pointers (Batch 1 Capstone) | Published |
 | 40 | Dec 11 | LC 3 — Longest Substring Without Repeating Characters | `dsa40` | Sliding Window (Batch 2 Start) | Published |
 | 41 | Dec 14 | LC 424 — Longest Repeating Character Replacement *(Refreshed)* | `dsa41` | Sliding Window | Published |
-| 42 | Dec 16 | LC 992 — Subarrays with K Different Integers *(HashedIn Interview)* | `dsa42` | Sliding Window (Batch 2 Capstone) | **Published** |
-| **43** | **Dec 17** | **LC 128 — Longest Consecutive Sequence** | **Pending (`dsa43`)** | **Hashing / Frequency (Batch 3 Start)** | **Accepted & Draft Ready (Today)** |
+| 42 | Dec 16 | LC 992 — Subarrays with K Different Integers *(HashedIn Interview)* | `dsa42` | Sliding Window (Batch 2 Capstone) | Published |
+| 43 | Dec 17 | LC 128 — Longest Consecutive Sequence | `dsa43` | Hashing / Frequency (Batch 3 Start) | **Published** |
+| **44** | **Dec 18** | **LC 347 — Top K Frequent Elements** | **Pending (`dsa44`)** | **Hashing / Bucket Sort** | **Accepted & Draft Ready (Today)** |
 
 *(Note: Termux `tcs2.py` was skipped on Dec 17, so Batch 2 closed cleanly at `#42`.)*
 
