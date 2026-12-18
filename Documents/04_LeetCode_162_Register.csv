@@ -1,4 +1,5 @@
 ID,Title,Difficulty,Domain,Primary_Pattern,Sub_Pattern,Recency_Status,Post_Eligibility,Notes
+347,Top K Frequent Elements,Med.,DSA,Hashing / Bucket Sort,Frequency Map + Frequency Bucket Sort,Recent (<= LC 125 + Re-solved Dec 18),Post Eligible,Accepted (Dec 18 — Bucket Sort O(n)) & Draft Ready for DSA #44 (Dec 18 — Batch 3)
 992,Subarrays with K Different Integers,Hard,DSA,Sliding Window,AtMost(K) - AtMost(K-1) Distinct Frequency Window,Recent (<= LC 125 + Re-solved Dec 16),Post Eligible,"Published (#42 — Dec 16 — HashedIn by Deloitte Off-Campus Interview, Medium slot)"
 424,Longest Repeating Character Replacement,Med.,DSA,Sliding Window,Variable Window + Max Frequency,"Recent (Refreshed Dec 14, 2026)",Post Eligible,Published (#41 — Dec 14)
 1109,Corporate Flight Bookings,Med.,DSA,Prefix Sum / Difference Array,Difference Array Range Addition + Prefix Sum,Recent (Surfaced Dec 17 — Audit vs 161/4143),Post Eligible,New Addition (Dec 17) — Audit Flag: 162 tracked IDs vs 161/4143 displayed on LeetCode (confirm Accepted status)
@@ -72,7 +73,7 @@ ID,Title,Difficulty,Domain,Primary_Pattern,Sub_Pattern,Recency_Status,Post_Eligi
 139,Word Break,Med.,DSA,Dynamic Programming,1D Prefix Segmentation Word Break,Recent (<= LC 125),Post Eligible,Recent Active Set
 509,Fibonacci Number,Easy,DSA,Dynamic Programming,1D Fibonacci State Transition,Recent (<= LC 125),Post Eligible,Recent Active Set
 150,Evaluate Reverse Polish Notation,Med.,DSA,Stack,Postfix Expression Evaluation,Recent (<= LC 125),Post Eligible,Recent Active Set
-128,Longest Consecutive Sequence,Med.,DSA,Hashing / Frequency,Sequence Start Set Expansion,Recent (<= LC 125 + Submitted Oct 17 / Posted Dec 17),Post Eligible,"Accepted (85/85, 48ms, 36.64MB — Oct 17) & Draft Ready for DSA #43 (Dec 17 — Batch 3 Start)"
+128,Longest Consecutive Sequence,Med.,DSA,Hashing / Frequency,Sequence Start Set Expansion,Recent (<= LC 125 + Submitted Oct 17 / Posted Dec 17),Post Eligible,Published (#43 — Dec 17 — Batch 3 Start)
 485,Max Consecutive Ones,Easy,DSA,Arrays / Linear Scan,Streak Counter,Recent (<= LC 125),Basic Warmup (Skip Standalone Post),Recent Active Set
 557,Reverse Words in a String III,Easy,DSA,Two Pointers / Strings,In-Place Word Reversal,Recent (<= LC 125),Post Eligible,Recent Active Set
 2149,Rearrange Array Elements by Sign,Med.,DSA,Arrays / Two Pointers,Sign-Parity Index Placement,Recent (<= LC 125),Post Eligible,Recent Active Set
@@ -82,7 +83,6 @@ ID,Title,Difficulty,Domain,Primary_Pattern,Sub_Pattern,Recency_Status,Post_Eligi
 704,Binary Search,Easy,DSA,Binary Search,Classic Binary Search,Recent (<= LC 125),Post Eligible,Recent Active Set — Post Eligible
 20,Valid Parentheses,Easy,DSA,Stack,Bracket Matching Stack,Recent (<= LC 125),Post Eligible,Recent Active Set
 141,Linked List Cycle,Easy,DSA,Linked Lists,Floyd's Fast & Slow Cycle Detection,Recent (<= LC 125),Post Eligible,Recent Active Set
-347,Top K Frequent Elements,Med.,DSA,Hashing / Heap,Frequency Map + Top-K Selection,Recent (<= LC 125),Post Eligible,Recent Active Set — Post Eligible
 66,Plus One,Easy,DSA,Math / Arrays,Carry Propagation Plus One,Recent (<= LC 125),Basic Warmup (Skip Standalone Post),Recent Active Set
 238,Product of Array Except Self,Med.,DSA,Arrays / Prefix-Suffix,Prefix and Suffix Product Pass,Recent (<= LC 125),Post Eligible,Published (#12 — Nov 03)
 51,N-Queens,Hard,DSA,Backtracking,N-Queens Constraint Pruning,Recent (<= LC 125),Post Eligible,Recent Active Set

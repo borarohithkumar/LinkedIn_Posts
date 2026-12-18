@@ -1,5 +1,5 @@
 # 01 — Master Learning & Category Tracker
-**Reconciled Date:** December 17, 2026 | **Tracked IDs:** `162` (`100` Recent + `62` Historical) | **LeetCode Displayed:** `161 / 4143` *(+1 audit flag on `LC 1109`, `LC 493`, `LC 315`)*
+**Reconciled Date:** December 18, 2026 | **Tracked IDs:** `162` (`100` Recent + `62` Historical) | **LeetCode Displayed:** `161 / 4143` *(+1 audit flag on `LC 1109`, `LC 493`, `LC 315`)*
 
 ---
 
@@ -72,9 +72,9 @@
 | 217 | Contains Duplicate | Easy | Historical (Relearn) | Seen Set Check | Basic Warm-up (Skip) |
 | 242 | Valid Anagram | Easy | Recent | Character Frequency Count | Published (#13) |
 | 49 | Group Anagrams | Med | Recent | Canonical Signature Grouping | Published (#14) |
-| 128 | Longest Consecutive Sequence | Med | **Recent (Submitted Oct 17 / Posted Dec 17)** | Sequence Start HashSet Expansion | **Draft Ready (#43 — Today)** |
-| 347 | Top K Frequent Elements | Med | Recent | Frequency Map + Top-K | **Next in Batch (#44)** |
-| 3692 | Majority Frequency Characters | Easy | Historical (Relearn) *(aligned w/ CSV)* | Frequency-Bucket Grouping | **Batch 3 Candidate (#45 — Relearn)** |
+| 128 | Longest Consecutive Sequence | Med | Recent (Submitted Oct 17 / Posted Dec 17) | Sequence Start HashSet Expansion | Published (#43 — Batch 3 Start) |
+| 347 | Top K Frequent Elements | Med | **Recent (Re-solved Dec 18)** | Frequency Map + Frequency Bucket Sort | **Draft Ready (#44 — Today)** |
+| 3692 | Majority Frequency Characters | Easy | Historical (Relearn) | Frequency-Bucket Grouping | **Next in Batch (#45 — Relearn)** |
 | 36 | Valid Sudoku | Med | Recent (Added Dec 07) | Row/Col/3x3 Sub-box HashSet Validation | **Batch 3 Candidate (#46)** |
 | 169 | Majority Element | Easy | Historical (Relearn) | Boyer-Moore Majority Vote | **Batch 3 Candidate (#47 — Relearn)** |
 

@@ -843,3 +843,20 @@ Finding consecutive numbers sounds like a sorting problem. But sorting takes O(n
 Although the expansion uses a nested loop, each sequence is traversed only once because we start only at its smallest element. This gives 𝐎(𝐧) 𝐚𝐯𝐞𝐫𝐚𝐠𝐞 𝐭𝐢𝐦𝐞 overall, with 𝐎(𝐧) 𝐚𝐮𝐱𝐢𝐥𝐢𝐚𝐫𝐲 𝐬𝐩𝐚𝐜𝐞 for the hash set.
 
 #Python #DSA #LeetCode #HashSet #ProblemSolving #Coding #LearningInPublic
+
+Rohith Kumar:
+𝐃𝐒𝐀 𝐉𝐨𝐮𝐫𝐧𝐞𝐲 #𝟒𝟒 — 𝐓𝐨𝐩 𝐊 𝐅𝐫𝐞𝐪𝐮𝐞𝐧𝐭 𝐄𝐥𝐞𝐦𝐞𝐧𝐭𝐬 (𝐋𝐞𝐞𝐭𝐂𝐨𝐝𝐞 𝟑𝟒𝟕)
+
+We need the 𝒌 most frequent elements—but do we really need to sort all the frequencies to find them?
+
+𝐌𝐲 𝐀𝐩𝐩𝐫𝐨𝐚𝐜𝐡: 𝐇𝐀𝐒𝐇 𝐌𝐀𝐏 + 𝐅𝐑𝐄𝐐𝐔𝐄𝐍𝐂𝐘 𝐁𝐔𝐂𝐊𝐄𝐓 𝐒𝐎𝐑𝐓
+
+🔹 𝐁𝐮𝐢𝐥𝐝 𝐚 𝐟𝐫𝐞𝐪𝐮𝐞𝐧𝐜𝐲 𝐦𝐚𝐩: Count the occurrences of every value in 𝒏𝒖𝒎𝒔 using a hash map 𝒇𝒓𝒆𝒒.
+
+🔹 𝐆𝐫𝐨𝐮𝐩 𝐢𝐧𝐭𝐨 𝐟𝐫𝐞𝐪𝐮𝐞𝐧𝐜𝐲 𝐛𝐮𝐜𝐤𝐞𝐭𝐬: Create a bucket list 𝒃𝒌𝒕𝒔 of size 𝒏 + 1, where index 𝒇 stores all distinct numbers appearing exactly 𝒇 times.
+
+🔹 𝐂𝐨𝐥𝐥𝐞𝐜𝐭 𝐟𝐫𝐨𝐦 𝐡𝐢𝐠𝐡𝐞𝐬𝐭 𝐟𝐫𝐞𝐪𝐮𝐞𝐧𝐜𝐲 𝐝𝐨𝐰𝐧: Traverse 𝒃𝒌𝒕𝒔 backward from 𝒏 to 1, appending elements to 𝒐𝒑 and returning as soon as 𝒍𝒆𝒏(𝒐𝒑) == 𝒌.
+
+Since a number can appear at most 𝒏 times, its frequency can be used directly as a bucket index instead of sorting. Counting, grouping, and scanning the buckets take 𝐎(𝐧) 𝐚𝐯𝐞𝐫𝐚𝐠𝐞 𝐭𝐢𝐦𝐞, while the frequency map and bucket list require 𝐎(𝐧) 𝐚𝐮𝐱𝐢𝐥𝐢𝐚𝐫𝐲 𝐬𝐩𝐚𝐜𝐞.
+
+#Python #DSA #LeetCode #HashMap #BucketSort #ProblemSolving #Coding #LearningInPublic
