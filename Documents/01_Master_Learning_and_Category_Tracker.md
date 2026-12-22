@@ -1,5 +1,5 @@
 # 01 — Master Learning & Category Tracker
-**Reconciled Date:** December 18, 2026 | **Tracked IDs:** `162` (`100` Recent + `62` Historical) | **LeetCode Displayed:** `161 / 4143` *(+1 audit flag on `LC 1109`, `LC 493`, `LC 315`)*
+**Reconciled Date:** December 21, 2026 | **Accepted IDs:** `162 / 4151` (**Exact Match!** — `101` Recent + `61` Historical; `LC 493` excluded until Accepted)
 
 ---
 
@@ -63,9 +63,9 @@
 | 424 | Longest Repeating Character Replacement | Med | Recent (Refreshed Dec 14) | Variable Window + Max Freq | Published (#41) |
 | 992 | Subarrays with K Different Integers | Hard | Recent (Re-solved Dec 16) | AtMost(K) - AtMost(K-1) Distinct Frequency Window | Published (#42 — HashedIn Interview) |
 | 560 | Subarray Sum Equals K | Med | Recent | Running Prefix Sum + HashMap | Published (#15) |
-| 1109 | Corporate Flight Bookings | Med | **Recent (Surfaced Dec 17 — Audit)** | Difference Array Range Addition + Prefix Sum | **Post Candidate (Confirm Accepted)** |
+| 1109 | Corporate Flight Bookings | Med | Recent (Added Dec 17 — Accepted) | Difference Array Range Addition + Prefix Sum | Post Candidate (Batch 6 #62) |
 
-### E. Hashing, Frequency & Matrix Validation (9 Problems — Batch 3 Active!)
+### E. Hashing, Frequency & Matrix Validation (10 Problems — Batch 3 Active!)
 | ID | Problem | Diff | Recency | Sub-Pattern | Post Status |
 |---:|---|---|---|---|---|
 | 1 | Two Sum | Easy | Historical (Relearn) | Complement HashMap | Foundation |
@@ -73,10 +73,11 @@
 | 242 | Valid Anagram | Easy | Recent | Character Frequency Count | Published (#13) |
 | 49 | Group Anagrams | Med | Recent | Canonical Signature Grouping | Published (#14) |
 | 128 | Longest Consecutive Sequence | Med | Recent (Submitted Oct 17 / Posted Dec 17) | Sequence Start HashSet Expansion | Published (#43 — Batch 3 Start) |
-| 347 | Top K Frequent Elements | Med | **Recent (Re-solved Dec 18)** | Frequency Map + Frequency Bucket Sort | **Draft Ready (#44 — Today)** |
-| 3692 | Majority Frequency Characters | Easy | Historical (Relearn) | Frequency-Bucket Grouping | **Next in Batch (#45 — Relearn)** |
-| 36 | Valid Sudoku | Med | Recent (Added Dec 07) | Row/Col/3x3 Sub-box HashSet Validation | **Batch 3 Candidate (#46)** |
-| 169 | Majority Element | Easy | Historical (Relearn) | Boyer-Moore Majority Vote | **Batch 3 Candidate (#47 — Relearn)** |
+| 347 | Top K Frequent Elements | Med | Recent (Re-solved Dec 18) | Frequency Map + Frequency Bucket Sort | Published (#44 — Dec 18) |
+| 3692 | Majority Frequency Characters | Easy | Recent (Refreshed Dec 21) | Frequency-Bucket Character Grouping + Tie-Breaker | Published (#45 — Dec 21) |
+| 451 | Sort Characters By Frequency | Med | **Recent (Added Dec 21)** | Frequency HashMap + Descending Sort + String Join | **Draft Ready (#46 — Today)** |
+| 36 | Valid Sudoku | Med | Recent (Added Dec 07) | Row/Col/3x3 Sub-box HashSet Validation | **Batch 3 Candidate (#47)** |
+| 169 | Majority Element | Easy | Historical (Relearn) | Boyer-Moore Majority Vote | **Batch 3 Candidate (#48 — Relearn)** |
 
 ### F. Linked Lists & LRU Design (8 Problems)
 | ID | Problem | Diff | Recency | Sub-Pattern | Post Status |
@@ -152,9 +153,9 @@
 | 2244 | Minimum Rounds to Complete All Tasks | Med | Recent | Frequency Modulo-3 Greedy | Post Candidate |
 | 55 | Jump Game | Med | Historical (Relearn) | Farthest Reachable Greedy | Relearn & Post Candidate |
 
-### L. Heaps, Sorting / Divide & Conquer, Matrix, Simulation, Strings, Bit Manipulation & Math (30 Problems)
+### L. Heaps, Sorting / Divide & Conquer, Matrix, Simulation, Strings, Bit Manipulation & Math (29 Problems)
 * **Heaps:** `215` Kth Largest Element in an Array (Med, Recent — Added Dec 01), `295` Find Median from Data Stream (Hard, Historical).
-* **Sorting / Divide & Conquer (Inversion & Pair Counting):** `912` Sort an Array (Med, Recent), `315` Count of Smaller Numbers After Self (Hard, **Surfaced Dec 17 — Audit**), `493` Reverse Pairs (Hard, **Surfaced Dec 17 — Audit**).
+* **Sorting / Divide & Conquer (Inversion & Pair Counting):** `912` Sort an Array (Med, Recent), `315` Count of Smaller Numbers After Self (Hard, Recent — **Accepted, confirmed Dec 21**). *(Note: `LC 493` Reverse Pairs failed and is excluded until Accepted.)*
 * **Matrix & Simulation:** `54` Spiral Matrix (Med, Historical), `48` Rotate Image (Med, Historical), `1823` Find the Winner of the Circular Game (Med, Recent), `3847` Find the Score Difference in a Game (Med, Recent).
 * **Bit Manipulation & XOR:** `338` Counting Bits (Easy, Recent), `268` Missing Number (Easy, Recent — Refreshed), `190` Reverse Bits (Easy, Historical), `191` Number of 1 Bits (Easy, Historical — Basic), `136` Single Number (Easy, Historical — Basic).
 * **Strings & Palindromes:** `5` Longest Palindromic Substring (Med, Historical), `647` Palindromic Substrings (Med, Historical), `415` Add Strings (Easy, Recent), `521` Longest Uncommon Subsequence I (Easy, Recent — Added Dec 07 — Basic Warm-up), `14` Longest Common Prefix (Easy, Historical — Basic), `58` Length of Last Word (Easy, Recent — Basic), `13` Roman to Integer (Easy, Historical — Basic).
@@ -165,17 +166,33 @@
 
 ---
 
-## 2. GitHub Local Coding & Assessment Exercises (`Termux_Android`)
+## 2. GitHub Local Coding & Assessment Exercises (`Termux_Android` — Rescanned Dec 21)
+*Source note: Rescanned from the exact `find . -maxdepth 3` tree provided on Dec 21 (`162` files at maxdepth 3 vs. Nov 18 baseline `167`: `Python/` `48`, `Java/` `87`, `dbms/` `17`, `wa-bot/` `1`, root `9`). File contents inside the Drive `.zip` could not be unpacked directly in this sandbox, so newly spotted files are flagged for code/prompt inspection when their turn arrives. Lazy-skipping policy applies: skip/keep decisions happen on each item's post day.*
+
+### A. Python Assessment & Interview Files (`Python/` — 12 files)
 | Source File | Pattern Family | Status & Plan |
 |---|---|---|
 | `Python/maxsubspass.py` | Greedy / Sorting | Published in DSA #3 (with LC 1833) |
 | `Python/icsl_1.py` | Binary Search on Answer | Published in DSA #20 (with LC 2187) |
 | `Python/infosys_easy.py` | Binary Search / Heap | Published in DSA #22 (with LC 1648) |
-| `Python/tcs2.py` | HashMap + Sliding Time Window | **Skipped (Dec 17)** — Excluded from Batch 2 post rotation |
-| `Python/infosys_medium.py` | Subarray Optimization + Two Heaps | **Post Candidate** — Original prompt available; schedule in Heaps batch |
-| `Python/infosys_hard.py` | Sorting + Parity Grouping + Min Adjacent Diff | **Post Candidate** — Original prompt available; schedule in Sorting/Greedy batch |
-| `Python/tcs12.py` | Adjacent Swaps / Inversion Count | **Post Candidate** — Frame problem statement during Sorting / Divide & Conquer batch (pairs cleanly with `LC 912`, `LC 315`, `LC 493`) |
-| `Python/tcs1.py` & `tcs11.py` | Basic Lookup / Conditional Slabs | **Skip Standalone Post** (Basic warm-up) |
+| `Python/tcs2.py` | HashMap + Sliding Time Window | **Skipped (Dec 17)** |
+| `Python/infosys_medium.py` | Subarray Optimization + Two Heaps | **Queued** — Original prompt available (Batch 9 #86, lazy-skip) |
+| `Python/infosys_hard.py` | Sorting + Parity Grouping + Min Adjacent Diff | **Queued** — Original prompt available (Batch 9 #89, lazy-skip) |
+| `Python/tcs12.py` | Adjacent Swaps / Inversion Count | **Queued** — Frame prompt on post day (Batch 9 #87, lazy-skip) |
+| `Python/tcs1.py` & `Python/tcs11.py` | Basic Lookup / Conditional Slabs | **Lazy-Skip** (Basic warm-ups) |
+| `Python/infosys_complex.py` | *Uninspected — newly detected Dec 21* | **Needs File/Prompt Inspection** before slotting |
+| `Python/infosys_cooked.py` | *Uninspected — newly detected Dec 21* | **Needs File/Prompt Inspection** before slotting |
+| `Python/amazon.py` | *Uninspected — newly detected Dec 21* | **Needs File/Prompt Inspection** before slotting |
+
+### B. Other `Termux_Android/Python/` Files (36 files)
+* **Core DSA / DP / Graph / Sorting / Backtracking (`19`):** `knapsack1.py`, `knapsack2.py`, `bfs.py`, `dfs.py`, `dijikistra.py`, `floyd_algo.py`, `linkedlist.py`, `hoare_partitioning_qs.py`, `lomuto_qs.py`, `merges.py`, `bubbles.py`, `insertions.py`, `selections.py`, `hanoi_tower.py`, `sieveoferatosthenes.py`, `nqs.py`, `nqs(1).py`, `nqs(2).py`, `rot_matrix.py`. *(Inspect `knapsack1.py` / `knapsack2.py` if pairing with Batch 8 DP posts.)*
+* **OOP / Practice / Utility Scripts (`17`):** `abstraction.py`, `encapsulation.py`, `inheritance.py`, `polymorphism.py`, `decod_url_doc.py`, `evendigitsno.py`, `hackerank.py`, `heart_pattern.py`, `leastmostoccurs.py`, `newdsfromotherds.py`, `practice.py`, `prime.py`, `substring.py`, `sumevenoddigits.py`, `temp.py`, `tg.py`, `uniqdigitsnos.py`.
+
+### C. Other Directories in `Termux_Android` (114 files at maxdepth 3)
+* **`Java/` (`87` files):** Arrays (`arr1–18` incl. copies, `rot_arr.java`), Strings (`str1–23`, `str_prod.java`, `angm_pair.java`, `palindno.java`), DSA (`dsa1–3`, `dsa_arr1.java`, `dsa_dp1.java`, `dsa_pb1–14` incl. `dsa_pb4(1).java`, `dsa_stack1.java`), OOP & Misc (`oop1–3`, `d1–4/d6`, `demo`, `dig_freq`, `div2`, `ems`, `handshake`, `metro_bank`, `p1–2`, `useCash`).
+* **`dbms/` (`17` files):** `dbms/db/` (`join1.db`, `sql1–4.db`, `subq1–2.db`, `sql.java`) and `dbms/sql/` (`csubq1.db`, `csubq1.sql`, `join1.sql`, `sql1–4.sql`, `subq1–2.sql`).
+* **`wa-bot/` (`1` file):** `wa-bot/bot.js`.
+* **Root (`9` files):** `init.lua`, `js.js`, `.zshrc`, `.zsh_history`, `confidential.txt`, `confident.bmp`, `google.bmp`, `google.jpg`, `google.png`.
 
 ---
 

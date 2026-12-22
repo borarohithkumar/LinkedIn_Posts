@@ -365,3 +365,19 @@ Verified Code: class Solution:
                 op.append(num)
                 if len(op) == k:
                     return op
+
+File : dsa45_20261221_084136.jpg | Date: 21 Dec 2026, 08:41 | Difficulty: Easy
+Verified Code: class Solution:
+    def majorityFrequencyGroup(self, s: str) -> str:
+        freq, bkts = {}, {}
+        for i in s:
+            freq[i] = freq.get(i, 0) + 1
+        for ch, f in freq.items():
+            if f not in bkts:
+                bkts[f] = []
+            bkts[f].append(ch)
+        most_chars = 0
+        for f, grp in bkts.items():
+            if len(grp) > most_chars or len(grp) == most_chars and f > most_f:
+                most_chars, most_f, best_grp = len(grp), f, grp
+        return "".join(best_grp)
