@@ -860,3 +860,20 @@ We need the 𝒌 most frequent elements—but do we really need to sort all the 
 Since a number can appear at most 𝒏 times, its frequency can be used directly as a bucket index instead of sorting. Counting, grouping, and scanning the buckets take 𝐎(𝐧) 𝐚𝐯𝐞𝐫𝐚𝐠𝐞 𝐭𝐢𝐦𝐞, while the frequency map and bucket list require 𝐎(𝐧) 𝐚𝐮𝐱𝐢𝐥𝐢𝐚𝐫𝐲 𝐬𝐩𝐚𝐜𝐞.
 
 #Python #DSA #LeetCode #HashMap #BucketSort #ProblemSolving #Coding #LearningInPublic
+
+Rohith Kumar:
+𝐃𝐒𝐀 𝐉𝐨𝐮𝐫𝐧𝐞𝐲 #𝟒𝟓 — 𝐌𝐚𝐣𝐨𝐫𝐢𝐭𝐲 𝐅𝐫𝐞𝐪𝐮𝐞𝐧𝐜𝐲 𝐂𝐡𝐚𝐫𝐚𝐜𝐭𝐞𝐫𝐬 (𝐋𝐞𝐞𝐭𝐂𝐨𝐝𝐞 𝟑𝟔𝟗𝟐)
+
+The most frequent character isn't necessarily part of the answer. We need the frequency shared by the largest group of distinct characters—but how do we find that group?
+
+𝐌𝐲 𝐀𝐩𝐩𝐫𝐨𝐚𝐜𝐡: 𝐅𝐑𝐄𝐐𝐔𝐄𝐍𝐂𝐘 𝐌𝐀𝐏 + 𝐈𝐍𝐕𝐄𝐑𝐓𝐄𝐃 𝐅𝐑𝐄𝐐𝐔𝐄𝐍𝐂𝐘 𝐆𝐑𝐎𝐔𝐏𝐈𝐍𝐆
+
+🔹 𝐂𝐨𝐮𝐧𝐭 𝐜𝐡𝐚𝐫𝐚𝐜𝐭𝐞𝐫 𝐟𝐫𝐞𝐪𝐮𝐞𝐧𝐜𝐢𝐞𝐬: Build a dictionary 𝒇𝒓𝒆𝒒 mapping each character in 𝒔 to its occurrence count.
+
+🔹 𝐆𝐫𝐨𝐮𝐩 𝐜𝐡𝐚𝐫𝐚𝐜𝐭𝐞𝐫𝐬 𝐛𝐲 𝐟𝐫𝐞𝐪𝐮𝐞𝐧𝐜𝐲: Reverse the mapping into 𝒃𝒌𝒕𝒔, where each frequency stores the list of characters appearing exactly that many times.
+
+🔹 𝐒𝐞𝐥𝐞𝐜𝐭 𝐭𝐡𝐞 𝐰𝐢𝐧𝐧𝐢𝐧𝐠 𝐠𝐫𝐨𝐮𝐩: Scan the frequency groups, preferring the group with more distinct characters. If two groups have the same size, choose the one with the higher frequency. Join and return 𝒃𝒆𝒔𝒕_𝒈𝒓𝒑.
+
+By grouping characters with the same frequency, we can compare entire groups without sorting. Counting takes O(n) average time, while grouping and selecting take O(|Σ|), giving 𝐎(𝐧) 𝐚𝐯𝐞𝐫𝐚𝐠𝐞 𝐭𝐢𝐦𝐞 and 𝐎(|Σ|) 𝐚𝐮𝐱𝐢𝐥𝐢𝐚𝐫𝐲 𝐬𝐩𝐚𝐜𝐞, which becomes 𝐎(𝟏) for lowercase English letters (|Σ| ≤ 26).
+
+#Python #DSA #LeetCode #HashMap #FrequencyGrouping #ProblemSolving #Coding #LearningInPublic

@@ -1,13 +1,13 @@
 ID,Title,Difficulty,Domain,Primary_Pattern,Sub_Pattern,Recency_Status,Post_Eligibility,Notes
-347,Top K Frequent Elements,Med.,DSA,Hashing / Bucket Sort,Frequency Map + Frequency Bucket Sort,Recent (<= LC 125 + Re-solved Dec 18),Post Eligible,Accepted (Dec 18 — Bucket Sort O(n)) & Draft Ready for DSA #44 (Dec 18 — Batch 3)
+451,Sort Characters By Frequency,Med.,DSA,Hashing / Frequency Sorting,Frequency HashMap + Descending Sort + String Join,Recent (Added Dec 21),Post Eligible,Accepted (Dec 21 — HashMap + Sort) & Draft Ready for DSA #46 (Batch 3)
+3692,Majority Frequency Characters,Easy,DSA,Hashing / Frequency,Frequency-Bucket Character Grouping + Tie-Breaker,"Recent (Refreshed Dec 21, 2026)",Post Eligible,Published (#45 — Dec 21)
+347,Top K Frequent Elements,Med.,DSA,Hashing / Bucket Sort,Frequency Map + Frequency Bucket Sort,Recent (<= LC 125 + Re-solved Dec 18),Post Eligible,"Published (#44 — drafted Dec 18, confirmed Dec 21)"
 992,Subarrays with K Different Integers,Hard,DSA,Sliding Window,AtMost(K) - AtMost(K-1) Distinct Frequency Window,Recent (<= LC 125 + Re-solved Dec 16),Post Eligible,"Published (#42 — Dec 16 — HashedIn by Deloitte Off-Campus Interview, Medium slot)"
 424,Longest Repeating Character Replacement,Med.,DSA,Sliding Window,Variable Window + Max Frequency,"Recent (Refreshed Dec 14, 2026)",Post Eligible,Published (#41 — Dec 14)
-1109,Corporate Flight Bookings,Med.,DSA,Prefix Sum / Difference Array,Difference Array Range Addition + Prefix Sum,Recent (Surfaced Dec 17 — Audit vs 161/4143),Post Eligible,New Addition (Dec 17) — Audit Flag: 162 tracked IDs vs 161/4143 displayed on LeetCode (confirm Accepted status)
+1109,Corporate Flight Bookings,Med.,DSA,Prefix Sum / Difference Array,Difference Array Range Addition + Prefix Sum,Recent (Added Dec 17 — Accepted),Post Eligible,Accepted (confirmed Dec 21) — Difference Array & Prefix Sum Batch
 31,Next Permutation,Med.,DSA,Arrays / Two Pointers,Pivot + Suffix Reversal Next Permutation,Recent (<= LC 125 + Re-solved Dec 10),Post Eligible,Published (#39 — Dec 10 — Batch 1 Capstone)
-493,Reverse Pairs,Hard,DSA,Sorting / Divide & Conquer,Modified Merge Sort Cross-Pair Counting,Recent (Surfaced Dec 17 — Audit vs 161/4143),Post Eligible,New Addition (Dec 17) — Audit Flag: 162 tracked IDs vs 161/4143 displayed on LeetCode (confirm Accepted status)
-315,Count of Smaller Numbers After Self,Hard,DSA,Sorting / Divide & Conquer,Modified Merge Sort Index Inversion / Fenwick Tree,Recent (Surfaced Dec 17 — Audit vs 161/4143),Post Eligible,New Addition (Dec 17) — Audit Flag: 162 tracked IDs vs 161/4143 displayed on LeetCode (confirm Accepted status)
+315,Count of Smaller Numbers After Self,Hard,DSA,Sorting / Divide & Conquer,Modified Merge Sort Index Inversion / Fenwick Tree,Recent (Added Dec 17 — Accepted),Post Eligible,Accepted (confirmed Dec 21) — Sorting / Divide & Conquer Batch
 189,Rotate Array,Med.,DSA,Arrays / Two Pointers,Three-Step Array Reversal,"Recent (Refreshed Dec 09, 2026)",Post Eligible,Published (#38 — Dec 09)
-3,Longest Substring Without Repeating Characters,Med.,DSA,Sliding Window,Variable Window + Last-Seen HashMap,Recent (<= LC 125 + Re-solved Dec 11),Post Eligible,Published (#40 — Dec 11 — Batch 2 Start)
 307,Range Sum Query - Mutable,Med.,DSA,Trees / Range Query Design,Segment Tree / Fenwick Tree Point Update & Range Sum,Recent (Added Dec 09),Post Eligible,"New Addition (Dec 09) — Trees, Trie & Range Query Design Batch"
 3936,Minimum Swaps to Move Zeros to End,Easy,DSA,Two Pointers,Converging Two-Pointer Swap Zero Partition,Recent (<= LC 125 + Re-solved Dec 08),Post Eligible,Published (#37 — Dec 08)
 226,Invert Binary Tree,Easy,DSA,Trees / Trie Design,Recursive/BFS Left-Right Subtree Swap,Recent (Added Dec 08),Post Eligible,New Addition (Dec 08) — Trees & Design Batch
@@ -23,11 +23,20 @@ ID,Title,Difficulty,Domain,Primary_Pattern,Sub_Pattern,Recency_Status,Post_Eligi
 36,Valid Sudoku,Med.,DSA,Hashing / Matrix Validation,"Row, Column & 3x3 Sub-box HashSet Validation",Recent (Added Dec 07),Post Eligible,New Addition (Dec 07) — Hashing & Matrix Batch
 125,Valid Palindrome,Easy,DSA,Two Pointers,Converging String Palindrome,Recent (<= LC 125 + Re-solved Dec 03),Post Eligible,Published (#34 — Dec 03)
 977,Squares of a Sorted Array,Easy,DSA,Two Pointers,Converging Absolute-Value Merge,"Recent (Refreshed Dec 03, 2026)",Post Eligible,Published (#35 — Dec 04)
+15,3Sum,Med.,DSA,Two Pointers,Sorting + Converging Triplet Sum,Recent (<= LC 125),Post Eligible,Published (#33 — Dec 02)
 322,Coin Change,Med.,DSA,Dynamic Programming,Unbounded Knapsack Min Coins,"Recent (Refreshed Dec 02, 2026)",Post Eligible,Refreshed in Recent Submissions — Unbounded Knapsack DP Batch
+42,Trapping Rain Water,Hard,DSA,Two Pointers,Converging Prefix/Suffix Max Trapping,Recent (<= LC 125),Post Eligible,Published (#32 — Dec 01)
+877,Stone Game,Med.,DSA,Dynamic Programming / Game Theory,Interval DP / Parity Advantage,Recent (<= LC 125),Post Eligible,Recent Active Set
 215,Kth Largest Element in an Array,Med.,DSA,Heaps,Min-Heap / Quickselect Top-K,Recent (Added Dec 01),Post Eligible,New Addition — Heaps Batch
+452,Minimum Number of Arrows to Burst Balloons,Med.,DSA,Greedy / Intervals,Sort by End + Arrow Intersection,Recent (<= LC 125),Post Eligible,Published (#6 — Oct 25)
+57,Insert Interval,Med.,DSA,Greedy / Intervals,Three-Phase Interval Insertion,Recent (<= LC 125),Post Eligible,Published (#5 — Oct 21)
 494,Target Sum,Med.,DSA,Dynamic Programming,0/1 Knapsack Subset Sum Count,Recent (Added Dec 01),Post Eligible,New Addition — 0/1 Knapsack DP Batch
 416,Partition Equal Subset Sum,Med.,DSA,Dynamic Programming,0/1 Knapsack Boolean Subset Sum,Recent (Added Dec 01),Post Eligible,New Addition — 0/1 Knapsack DP Batch
+62,Unique Paths,Med.,DSA,Dynamic Programming,2D Grid Unique Paths,Recent (<= LC 125),Post Eligible,Recent Active Set
+11,Container With Most Water,Med.,DSA,Two Pointers,Converging Greedy Container Width/Height,Recent (<= LC 125),Post Eligible,Published (#31 — Nov 30)
 881,Boats to Save People,Med.,DSA,Two Pointers,Sort + Converging Greedy Pairing,Recent (<= LC 125 + Nov 26),Post Eligible,Published (#30 — Nov 27)
+167,Two Sum II - Input Array Is Sorted,Med.,DSA,Two Pointers,Converging Sorted Array Pair Sum,Historical (Refreshed & Published #29),Post Eligible After Relearn,"Published (#29 — Nov 26, Historical Refreshed)"
+268,Missing Number,Easy,DSA,Math / Bit Manipulation,Gauss Sum / XOR Missing Number,Recent (Refreshed Nov/Dec 2026),Post Eligible,Refreshed in Recent Submissions
 968,Binary Tree Cameras,Hard,DSA,Trees,Postorder Greedy State DP on Tree,Recent (<= LC 125),Post Eligible,Recent Active Set
 79,Word Search,Med.,DSA,Grid / Graph Traversal,Grid DFS + Backtracking,Recent (<= LC 125),Post Eligible,Published (#26 — Nov 22)
 155,Min Stack,Med.,DSA,Stack / Design,Auxiliary Min-Tracking Stack,Recent (<= LC 125),Post Eligible,Recent Active Set
@@ -37,12 +46,12 @@ ID,Title,Difficulty,Domain,Primary_Pattern,Sub_Pattern,Recency_Status,Post_Eligi
 338,Counting Bits,Easy,DSA,Bit Manipulation / DP,DP Offset / i & (i - 1) Bit Count,Recent (<= LC 125),Post Eligible,Recent Active Set
 695,Max Area of Island,Med.,DSA,Grid / Graph Traversal,Grid BFS - Component Area,Recent (<= LC 125),Post Eligible,Published (#25 — Nov 20)
 200,Number of Islands,Med.,DSA,Grid / Graph Traversal,Grid DFS - Connected Components,Recent (<= LC 125),Post Eligible,Published (#24 — Nov 19)
+3,Longest Substring Without Repeating Characters,Med.,DSA,Sliding Window,Variable Window + Last-Seen HashMap,Recent (<= LC 125 + Re-solved Dec 11),Post Eligible,Published (#40 — Dec 11 — Batch 2 Start)
 4,Median of Two Sorted Arrays,Hard,DSA,Binary Search,Partition Binary Search on Two Sorted Arrays,Recent (<= LC 125),Post Eligible,Published (#23 — Nov 18)
 74,Search a 2D Matrix,Med.,DSA,Binary Search,2D Matrix Binary Search,Recent (<= LC 125),Post Eligible,Published (#21 — Nov 16)
 206,Reverse Linked List,Easy,DSA,Linked Lists,Iterative/Recursive Pointer Reversal,Recent (<= LC 125),Post Eligible,Recent Active Set
 2,Add Two Numbers,Med.,DSA,Linked Lists,Digit-by-Digit Carry Addition,Recent (<= LC 125),Post Eligible,Recent Active Set
 415,Add Strings,Easy,DSA,Strings / Math,Digit-by-Digit String Addition,Recent (<= LC 125),Post Eligible,Recent Active Set
-62,Unique Paths,Med.,DSA,Dynamic Programming,2D Grid Unique Paths,Recent (<= LC 125),Post Eligible,Recent Active Set
 1648,Sell Diminishing-Valued Colored Balls,Med.,DSA,Binary Search on Answer,Threshold Value + Arithmetic Series,Recent (<= LC 125),Post Eligible,Published (#22 — Nov 17 + Termux infosys_easy.py)
 2187,Minimum Time to Complete Trips,Med.,DSA,Binary Search on Answer,Feasibility Search on Time,Recent (<= LC 125),Post Eligible,Published (#20 — Nov 15 + Termux icsl_1.py)
 875,Koko Eating Bananas,Med.,DSA,Binary Search on Answer,Feasibility Search on Rate,Recent (<= LC 125),Post Eligible,Published (#19 — Nov 12)
@@ -60,9 +69,7 @@ ID,Title,Difficulty,Domain,Primary_Pattern,Sub_Pattern,Recency_Status,Post_Eligi
 70,Climbing Stairs,Easy,DSA,Dynamic Programming,1D Staircase Recurrence,Recent (<= LC 125),Post Eligible,Recent Active Set
 1299,Replace Elements with Greatest Element on Right Side,Easy,DSA,Arrays / Suffix Scan,Right-to-Left Running Maximum,Recent (<= LC 125),Basic Warmup (Skip Standalone Post),Published (#11 — Nov 02)
 860,Lemonade Change,Easy,DSA,Greedy,Bill Denomination Change Simulation,Recent (<= LC 125),Post Eligible,Recent Active Set
-452,Minimum Number of Arrows to Burst Balloons,Med.,DSA,Greedy / Intervals,Sort by End + Arrow Intersection,Recent (<= LC 125),Post Eligible,Published (#6 — Oct 25)
 198,House Robber,Med.,DSA,Dynamic Programming,1D Take/Skip House Robber,Recent (<= LC 125),Post Eligible,Recent Active Set
-57,Insert Interval,Med.,DSA,Greedy / Intervals,Three-Phase Interval Insertion,Recent (<= LC 125),Post Eligible,Published (#5 — Oct 21)
 2144,Minimum Cost of Buying Candies With Discount,Easy,DSA,Greedy,Reverse Sort Every-Third-Free,Recent (<= LC 125),Post Eligible,Recent Active Set
 435,Non-overlapping Intervals,Med.,DSA,Greedy / Intervals,Sort by End + Non-Overlapping Count,Recent (<= LC 125),Post Eligible,Published (#4 — Oct 20)
 2235,Add Two Integers,Easy,DSA,Math / Basic,Direct Integer Addition,Recent (<= LC 125),Basic Warmup (Skip Standalone Post),Recent Active Set
@@ -77,9 +84,7 @@ ID,Title,Difficulty,Domain,Primary_Pattern,Sub_Pattern,Recency_Status,Post_Eligi
 485,Max Consecutive Ones,Easy,DSA,Arrays / Linear Scan,Streak Counter,Recent (<= LC 125),Basic Warmup (Skip Standalone Post),Recent Active Set
 557,Reverse Words in a String III,Easy,DSA,Two Pointers / Strings,In-Place Word Reversal,Recent (<= LC 125),Post Eligible,Recent Active Set
 2149,Rearrange Array Elements by Sign,Med.,DSA,Arrays / Two Pointers,Sign-Parity Index Placement,Recent (<= LC 125),Post Eligible,Recent Active Set
-15,3Sum,Med.,DSA,Two Pointers,Sorting + Converging Triplet Sum,Recent (<= LC 125),Post Eligible,Published (#33 — Dec 02)
 146,LRU Cache,Med.,DSA,Design / Linked Lists,HashMap + Doubly Linked List LRU,Recent (<= LC 125),Post Eligible,Published (#1 — Oct 17)
-11,Container With Most Water,Med.,DSA,Two Pointers,Converging Greedy Container Width/Height,Recent (<= LC 125),Post Eligible,Published (#31 — Nov 30)
 704,Binary Search,Easy,DSA,Binary Search,Classic Binary Search,Recent (<= LC 125),Post Eligible,Recent Active Set — Post Eligible
 20,Valid Parentheses,Easy,DSA,Stack,Bracket Matching Stack,Recent (<= LC 125),Post Eligible,Recent Active Set
 141,Linked List Cycle,Easy,DSA,Linked Lists,Floyd's Fast & Slow Cycle Detection,Recent (<= LC 125),Post Eligible,Recent Active Set
@@ -93,8 +98,6 @@ ID,Title,Difficulty,Domain,Primary_Pattern,Sub_Pattern,Recency_Status,Post_Eligi
 46,Permutations,Med.,DSA,Backtracking,Permutations Visited/Swap DFS,Recent (<= LC 125),Post Eligible,Recent Active Set
 78,Subsets,Med.,DSA,Backtracking,Power Set Include/Exclude DFS,Recent (<= LC 125),Post Eligible,Recent Active Set
 1823,Find the Winner of the Circular Game,Med.,DSA,Simulation / Recursion,Josephus Circular Elimination,Recent (<= LC 125),Post Eligible,Recent Active Set
-877,Stone Game,Med.,DSA,Dynamic Programming / Game Theory,Interval DP / Parity Advantage,Recent (<= LC 125),Post Eligible,Recent Active Set
-42,Trapping Rain Water,Hard,DSA,Two Pointers,Converging Prefix/Suffix Max Trapping,Recent (<= LC 125),Post Eligible,Published (#32 — Dec 01)
 151,Reverse Words in a String,Med.,DSA,Two Pointers / Strings,Word Tokenization & Reversal,Recent (<= LC 125),Post Eligible,Recent Active Set
 912,Sort an Array,Med.,DSA,Sorting,Merge Sort / Heap Sort / Quick Sort,Recent (<= LC 125),Post Eligible,Recent Active Set
 58,Length of Last Word,Easy,DSA,Strings,Reverse Scan Last Word Length,Recent (<= LC 125),Basic Warmup (Skip Standalone Post),Recent Active Set
@@ -105,7 +108,6 @@ ID,Title,Difficulty,Domain,Primary_Pattern,Sub_Pattern,Recency_Status,Post_Eligi
 344,Reverse String,Easy,DSA,Two Pointers,Converging In-Place Array Reversal,Historical (2025 — Relearn Needed),Post Eligible After Relearn,Bring back when pattern batch requires
 217,Contains Duplicate,Easy,DSA,Hashing / Frequency,Seen Set Duplicate Check,Historical (2025 — Relearn Needed),Basic Warmup (Skip Standalone Post),Bring back when pattern batch requires
 69,Sqrt(x),Easy,DSA,Binary Search,Integer Square Root Binary Search,Historical (2025 — Relearn Needed),Post Eligible After Relearn,Bring back when pattern batch requires
-167,Two Sum II - Input Array Is Sorted,Med.,DSA,Two Pointers,Converging Sorted Array Pair Sum,Historical (Refreshed & Published #29),Post Eligible After Relearn,"Published (#29 — Nov 26, Historical Refreshed)"
 136,Single Number,Easy,DSA,Bit Manipulation,XOR Self-Cancellation,Historical (2025 — Relearn Needed),Basic Warmup (Skip Standalone Post),Bring back when pattern batch requires
 9,Palindrome Number,Easy,DSA,Math / Number Theory,Half-Number Reversal Palindrome,Historical (2025 — Relearn Needed),Basic Warmup (Skip Standalone Post),Bring back when pattern batch requires
 204,Count Primes,Med.,DSA,Math / Number Theory,Sieve of Eratosthenes,Historical (2025 — Relearn Needed),Post Eligible After Relearn,Bring back when pattern batch requires
@@ -143,8 +145,6 @@ ID,Title,Difficulty,Domain,Primary_Pattern,Sub_Pattern,Recency_Status,Post_Eligi
 143,Reorder List,Med.,DSA,Linked Lists,Middle + Reverse + Interleave,Historical (2025 — Relearn Needed),Post Eligible After Relearn,Bring back when pattern batch requires
 620,Not Boring Movies,Easy,SQL,SQL,Relational Querying / Aggregation / Joins,Historical (2025 — Relearn Needed),SQL Track,Bring back when pattern batch requires
 1934,Confirmation Rate,Med.,SQL,SQL,Relational Querying / Aggregation / Joins,Historical (2025 — Relearn Needed),SQL Track,Bring back when pattern batch requires
-268,Missing Number,Easy,DSA,Math / Bit Manipulation,Gauss Sum / XOR Missing Number,Recent (Refreshed Nov/Dec 2026),Post Eligible,Refreshed in Recent Submissions
-3692,Majority Frequency Characters,Easy,DSA,Hashing / Frequency,Frequency-Bucket Character Grouping,Historical (2025 — Relearn Needed),Post Eligible After Relearn,Bring back when pattern batch requires
 570,Managers with at Least 5 Direct Reports,Med.,SQL,SQL,Relational Querying / Aggregation / Joins,Historical (2025 — Relearn Needed),SQL Track,Bring back when pattern batch requires
 1280,Students and Examinations,Easy,SQL,SQL,Relational Querying / Aggregation / Joins,Historical (2025 — Relearn Needed),SQL Track,Bring back when pattern batch requires
 577,Employee Bonus,Easy,SQL,SQL,Relational Querying / Aggregation / Joins,Historical (2025 — Relearn Needed),SQL Track,Bring back when pattern batch requires
