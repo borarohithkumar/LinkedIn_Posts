@@ -381,3 +381,15 @@ Verified Code: class Solution:
             if len(grp) > most_chars or len(grp) == most_chars and f > most_f:
                 most_chars, most_f, best_grp = len(grp), f, grp
         return "".join(best_grp)
+
+File : dsa46_20261222_103527.jpg | Date: 22 Dec 2026, 10:35 | Difficulty: Medium
+Verified Code: class Solution:
+    def frequencySort(self, s: str) -> str:
+        freq = {}
+        for i in s:
+            freq[i] = freq.get(i, 0) + 1
+        sorted_chs = sorted(freq.items(), key=lambda x: -x[1])
+        op = []
+        for ch, f in sorted_chs:
+            op.append(ch * f)
+        return "".join(op)
