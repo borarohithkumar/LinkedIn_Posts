@@ -877,3 +877,20 @@ The most frequent character isn't necessarily part of the answer. We need the fr
 By grouping characters with the same frequency, we can compare entire groups without sorting. Counting takes O(n) average time, while grouping and selecting take O(|Σ|), giving 𝐎(𝐧) 𝐚𝐯𝐞𝐫𝐚𝐠𝐞 𝐭𝐢𝐦𝐞 and 𝐎(|Σ|) 𝐚𝐮𝐱𝐢𝐥𝐢𝐚𝐫𝐲 𝐬𝐩𝐚𝐜𝐞, which becomes 𝐎(𝟏) for lowercase English letters (|Σ| ≤ 26).
 
 #Python #DSA #LeetCode #HashMap #FrequencyGrouping #ProblemSolving #Coding #LearningInPublic
+
+Rohith Kumar:
+𝐃𝐒𝐀 𝐉𝐨𝐮𝐫𝐧𝐞𝐲 #𝟒𝟔 — 𝐒𝐨𝐫𝐭 𝐂𝐡𝐚𝐫𝐚𝐜𝐭𝐞𝐫𝐬 𝐁𝐲 𝐅𝐫𝐞𝐪𝐮𝐞𝐧𝐜𝐲 (𝐋𝐞𝐞𝐭𝐂𝐨𝐝𝐞 𝟒𝟓𝟏)
+
+If a character appears 5 times, all 5 occurrences need to stay together. How can we arrange the entire string by frequency without sorting every character individually?
+
+𝐌𝐲 𝐀𝐩𝐩𝐫𝐨𝐚𝐜𝐡: 𝐅𝐑𝐄𝐐𝐔𝐄𝐍𝐂𝐘 𝐌𝐀𝐏 + 𝐃𝐄𝐒𝐂𝐄𝐍𝐃𝐈𝐍𝐆 𝐒𝐎𝐑𝐓
+
+🔹 𝐂𝐨𝐮𝐧𝐭 𝐜𝐡𝐚𝐫𝐚𝐜𝐭𝐞𝐫 𝐨𝐜𝐜𝐮𝐫𝐫𝐞𝐧𝐜𝐞𝐬: Build a dictionary 𝒇𝒓𝒆𝒒 mapping each character in 𝒔 to its occurrence count.
+
+🔹 𝐒𝐨𝐫𝐭 𝐛𝐲 𝐝𝐞𝐬𝐜𝐞𝐧𝐝𝐢𝐧𝐠 𝐟𝐫𝐞𝐪𝐮𝐞𝐧𝐜𝐲: Sort 𝒇𝒓𝒆𝒒.𝒊𝒕𝒆𝒎𝒔() using 𝒌𝒆𝒚=𝒍𝒂𝒎𝒃𝒅𝒂 𝒙: -𝒙[1] so the most frequent characters come first.
+
+🔹 𝐑𝐞𝐛𝐮𝐢𝐥𝐝 𝐭𝐡𝐞 𝐬𝐭𝐫𝐢𝐧𝐠: Append 𝒄𝒉 * 𝒇 for each (𝒄𝒉, 𝒇) pair to a list 𝒐𝒑, then return "".𝒋𝒐𝒊𝒏(𝒐𝒑).
+
+Sorting only the 𝒌 distinct characters avoids sorting all 𝒏 positions. This gives 𝐎(𝐧 + 𝐤 𝐥𝐨𝐠 𝐤) 𝐭𝐢𝐦𝐞 and 𝐎(𝐧) 𝐚𝐮𝐱𝐢𝐥𝐢𝐚𝐫𝐲 𝐬𝐩𝐚𝐜𝐞 for the frequency map, sorted entries, and output construction. With the character set bounded to 62 characters, the time simplifies to 𝐎(𝐧).
+
+#Python #DSA #LeetCode #HashMap #Sorting #ProblemSolving #Coding #LearningInPublic
