@@ -1,5 +1,5 @@
 # 01 — Master Learning & Category Tracker
-**Reconciled Date:** December 21, 2026 | **Accepted IDs:** `162 / 4151` (**Exact Match!** — `101` Recent + `61` Historical; `LC 493` excluded until Accepted)
+**Reconciled Date:** December 24, 2026 | **Accepted IDs:** `162 / 4151` (**Exact Match!** — `101` Recent + `61` Historical; `LC 493` excluded until Accepted)
 
 ---
 
@@ -63,7 +63,7 @@
 | 424 | Longest Repeating Character Replacement | Med | Recent (Refreshed Dec 14) | Variable Window + Max Freq | Published (#41) |
 | 992 | Subarrays with K Different Integers | Hard | Recent (Re-solved Dec 16) | AtMost(K) - AtMost(K-1) Distinct Frequency Window | Published (#42 — HashedIn Interview) |
 | 560 | Subarray Sum Equals K | Med | Recent | Running Prefix Sum + HashMap | Published (#15) |
-| 1109 | Corporate Flight Bookings | Med | Recent (Added Dec 17 — Accepted) | Difference Array Range Addition + Prefix Sum | Post Candidate (Batch 6 #62) |
+| 1109 | Corporate Flight Bookings | Med | Recent (Added Dec 17 — Accepted) | Difference Array Range Addition + Prefix Sum | Post Candidate (Batch 6 #64) |
 
 ### E. Hashing, Frequency & Matrix Validation (10 Problems — Batch 3 Active!)
 | ID | Problem | Diff | Recency | Sub-Pattern | Post Status |
@@ -75,9 +75,9 @@
 | 128 | Longest Consecutive Sequence | Med | Recent (Submitted Oct 17 / Posted Dec 17) | Sequence Start HashSet Expansion | Published (#43 — Batch 3 Start) |
 | 347 | Top K Frequent Elements | Med | Recent (Re-solved Dec 18) | Frequency Map + Frequency Bucket Sort | Published (#44 — Dec 18) |
 | 3692 | Majority Frequency Characters | Easy | Recent (Refreshed Dec 21) | Frequency-Bucket Character Grouping + Tie-Breaker | Published (#45 — Dec 21) |
-| 451 | Sort Characters By Frequency | Med | **Recent (Added Dec 21)** | Frequency HashMap + Descending Sort + String Join | **Draft Ready (#46 — Today)** |
-| 36 | Valid Sudoku | Med | Recent (Added Dec 07) | Row/Col/3x3 Sub-box HashSet Validation | **Batch 3 Candidate (#47)** |
-| 169 | Majority Element | Easy | Historical (Relearn) | Boyer-Moore Majority Vote | **Batch 3 Candidate (#48 — Relearn)** |
+| 451 | Sort Characters By Frequency | Med | Recent (Added Dec 21) | Frequency HashMap + Descending Sort + String Join | Published (#46 — confirmed Dec 24) |
+| 36 | Valid Sudoku | Med | Recent (Added Dec 07) | Row/Col/3x3 Sub-box HashSet Validation | **Next in Batch (#48)** |
+| 169 | Majority Element | Easy | Historical (Relearn) | Boyer-Moore Majority Vote | **Batch 3 Candidate (#49 — Relearn)** |
 
 ### F. Linked Lists & LRU Design (8 Problems)
 | ID | Problem | Diff | Recency | Sub-Pattern | Post Status |
@@ -166,27 +166,32 @@
 
 ---
 
-## 2. GitHub Local Coding & Assessment Exercises (`Termux_Android` — Rescanned Dec 21)
-*Source note: Rescanned from the exact `find . -maxdepth 3` tree provided on Dec 21 (`162` files at maxdepth 3 vs. Nov 18 baseline `167`: `Python/` `48`, `Java/` `87`, `dbms/` `17`, `wa-bot/` `1`, root `9`). File contents inside the Drive `.zip` could not be unpacked directly in this sandbox, so newly spotted files are flagged for code/prompt inspection when their turn arrives. Lazy-skipping policy applies: skip/keep decisions happen on each item's post day.*
+## 2. GitHub Local Coding & Assessment Exercises (`Termux_Android` — Rescanned Dec 24)
+*Source note: Reconciled from your Dec 24 `find . -maxdepth 3` output (`172` files total: `Python/` `58`, `Java/` `87`, `dbms/` `17`, `wa-bot/` `1`, root `9`) and full contents read directly from your shared Google Drive folder (`Infosys Sample Qs (4).pdf` plus all `.md`/`.py` pairs). Changes since Dec 21: `+13` added (`google_q/sol`, `hackerank_q/sol`, `infosys_cooked_q/sol`, `infosys_interview_1..3 q/sol`, `Infosys Sample Qs (4).pdf`), `-3` removed/renamed (`amazon.py`, `hackerank.py`, `infosys_cooked.py`). Lazy-skipping policy applies.*
 
-### A. Python Assessment & Interview Files (`Python/` — 12 files)
-| Source File | Pattern Family | Status & Plan |
-|---|---|---|
-| `Python/maxsubspass.py` | Greedy / Sorting | Published in DSA #3 (with LC 1833) |
-| `Python/icsl_1.py` | Binary Search on Answer | Published in DSA #20 (with LC 2187) |
-| `Python/infosys_easy.py` | Binary Search / Heap | Published in DSA #22 (with LC 1648) |
-| `Python/tcs2.py` | HashMap + Sliding Time Window | **Skipped (Dec 17)** |
-| `Python/infosys_medium.py` | Subarray Optimization + Two Heaps | **Queued** — Original prompt available (Batch 9 #86, lazy-skip) |
-| `Python/infosys_hard.py` | Sorting + Parity Grouping + Min Adjacent Diff | **Queued** — Original prompt available (Batch 9 #89, lazy-skip) |
-| `Python/tcs12.py` | Adjacent Swaps / Inversion Count | **Queued** — Frame prompt on post day (Batch 9 #87, lazy-skip) |
-| `Python/tcs1.py` & `Python/tcs11.py` | Basic Lookup / Conditional Slabs | **Lazy-Skip** (Basic warm-ups) |
-| `Python/infosys_complex.py` | *Uninspected — newly detected Dec 21* | **Needs File/Prompt Inspection** before slotting |
-| `Python/infosys_cooked.py` | *Uninspected — newly detected Dec 21* | **Needs File/Prompt Inspection** before slotting |
-| `Python/amazon.py` | *Uninspected — newly detected Dec 21* | **Needs File/Prompt Inspection** before slotting |
+### A. Python Assessment & Interview Files (`Python/` — 23 files)
+| Files | Title & Source | Pattern Batch | Status & Plan |
+|---|---|---|---|
+| `maxsubspass.py` | Maximum Subjects Passed | Greedy / Sorting | Published (#3, w/ LC 1833) |
+| `icsl_1.py` | ICSL/HirePro Desk-Processing | Binary Search on Answer | Published (#20, w/ LC 2187) |
+| `infosys_easy.py` | Food Stamps *(prompt in PDF)* | Binary Search on Answer | Published (#22, w/ LC 1648) |
+| `infosys_interview_2_q.md` + `_sol.py` | **Minimum Change at the Market** *(Infosys SP/DSE OA Dec 2026)* | Greedy / Mod-5 Remainder Buckets | **Draft Ready (#47 — Today, Dec 24)** |
+| `hackerank_q.md` + `_sol.py` | Password Validation *(HackerRank SDE Intern AI Interview)* | Strings + Trie (`BannedWordsTrie`) | **Queued (#63 — Batch 6, after LC 208)** |
+| `infosys_complex.py` | Layered-Graph Max-Score Path *(no `.md` prompt yet; `K` unused)* | Graphs / Backtracking DFS | **Queued (#74 — Batch 7)** |
+| `google_q.md` + `_sol.py` | Maximum Journey Sum *(Google SWE Intern OA)* | DP — 1D Jump `{1,3,5}`, O(1) rolling | **Queued (#77 — Batch 8)** |
+| `infosys_interview_1_q.md` + `_sol.py` | Group Canoe – Min Weight Diff *(Infosys SP/DSE OA Dec 2026)* | DP — Grouped 0/1 Knapsack (1D) | **Queued (#81 — Batch 8)** |
+| `infosys_cooked_q.md` + `_sol.py` | Min Cost to Reach End in K Jumps *(Infosys SP L3 21 LPA Nov 2026)* | DP — Bounded-K Jump DP (CHT follow-up) | **Queued (#87 — Batch 8)** |
+| `infosys_interview_3_q.md` + `_sol.py` | Family Photo *(Infosys SP/DSE OA Dec 2026)* | Sorting + Prefix Max + Binary Search | **Queued (#91 — Batch 9)** |
+| `infosys_medium.py` | MSS With Swaps *(prompt in PDF)* | Heaps + Subarray Optimization | **Queued (#92 — Batch 9, lazy-skip)** |
+| `tcs12.py` | Adjacent Swaps / Inversion Count | Sorting / Inversion Count | **Queued (#95 — Batch 9, lazy-skip)** |
+| `infosys_hard.py` | Lock & Parity *(prompt in PDF)* | Sorting + Parity Grouping + Min Diff | **Queued (#97 — Batch 9, lazy-skip)** |
+| `tcs2.py` | Repeated Transaction Detection | HashMap + Sliding Time Window | **Skipped (Dec 17)** |
+| `tcs1.py` & `tcs11.py` | Basic Lookup / Conditional Slabs | Basic Warm-ups | **Lazy-Skip** |
+| `Infosys Sample Qs (4).pdf` | Archive PDF (`Food Stamps`, `MSS With Swaps`, `Lock & Parity`) | Reference Archive | Verified PDF archive |
 
-### B. Other `Termux_Android/Python/` Files (36 files)
-* **Core DSA / DP / Graph / Sorting / Backtracking (`19`):** `knapsack1.py`, `knapsack2.py`, `bfs.py`, `dfs.py`, `dijikistra.py`, `floyd_algo.py`, `linkedlist.py`, `hoare_partitioning_qs.py`, `lomuto_qs.py`, `merges.py`, `bubbles.py`, `insertions.py`, `selections.py`, `hanoi_tower.py`, `sieveoferatosthenes.py`, `nqs.py`, `nqs(1).py`, `nqs(2).py`, `rot_matrix.py`. *(Inspect `knapsack1.py` / `knapsack2.py` if pairing with Batch 8 DP posts.)*
-* **OOP / Practice / Utility Scripts (`17`):** `abstraction.py`, `encapsulation.py`, `inheritance.py`, `polymorphism.py`, `decod_url_doc.py`, `evendigitsno.py`, `hackerank.py`, `heart_pattern.py`, `leastmostoccurs.py`, `newdsfromotherds.py`, `practice.py`, `prime.py`, `substring.py`, `sumevenoddigits.py`, `temp.py`, `tg.py`, `uniqdigitsnos.py`.
+### B. Other `Termux_Android/Python/` Files (35 files)
+* **Core DSA / DP / Graph / Sorting / Backtracking (`19`):** `knapsack1.py`, `knapsack2.py`, `bfs.py`, `dfs.py`, `dijikistra.py`, `floyd_algo.py`, `linkedlist.py`, `hoare_partitioning_qs.py`, `lomuto_qs.py`, `merges.py`, `bubbles.py`, `insertions.py`, `selections.py`, `hanoi_tower.py`, `sieveoferatosthenes.py`, `nqs.py`, `nqs(1).py`, `nqs(2).py`, `rot_matrix.py`.
+* **OOP / Practice / Utility Scripts (`16`):** `abstraction.py`, `encapsulation.py`, `inheritance.py`, `polymorphism.py`, `decod_url_doc.py`, `evendigitsno.py`, `heart_pattern.py`, `leastmostoccurs.py`, `newdsfromotherds.py`, `practice.py`, `prime.py`, `substring.py`, `sumevenoddigits.py`, `temp.py`, `tg.py`, `uniqdigitsnos.py`.
 
 ### C. Other Directories in `Termux_Android` (114 files at maxdepth 3)
 * **`Java/` (`87` files):** Arrays (`arr1–18` incl. copies, `rot_arr.java`), Strings (`str1–23`, `str_prod.java`, `angm_pair.java`, `palindno.java`), DSA (`dsa1–3`, `dsa_arr1.java`, `dsa_dp1.java`, `dsa_pb1–14` incl. `dsa_pb4(1).java`, `dsa_stack1.java`), OOP & Misc (`oop1–3`, `d1–4/d6`, `demo`, `dig_freq`, `div2`, `ems`, `handshake`, `metro_bank`, `p1–2`, `useCash`).

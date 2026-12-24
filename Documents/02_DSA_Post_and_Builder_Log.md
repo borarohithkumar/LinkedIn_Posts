@@ -1,37 +1,37 @@
 # 02 — DSA Post & Builder's Log
-**Last Updated:** December 21, 2026 | **Published Count:** `45` DSA Posts + `1` Builder's Log
+**Last Updated:** December 24, 2026 | **Published Count:** `46` DSA Posts + `1` Builder's Log
 
 ---
 
-## 1. Ready-to-Publish Draft: DSA Journey #46 (Today — Dec 21 — Batch 3)
+## 1. Ready-to-Publish Draft: DSA Journey #47 (Today — Dec 24 — OA Bridge Post)
 
 ```text
-𝐃𝐒𝐀 𝐉𝐨𝐮𝐫𝐧𝐞𝐲 #𝟒𝟔 — 𝐒𝐨𝐫𝐭 𝐂𝐡𝐚𝐫𝐚𝐜𝐭𝐞𝐫𝐬 𝐁𝐲 𝐅𝐫𝐞𝐪𝐮𝐞𝐧𝐜𝐲 (𝐋𝐞𝐞𝐭𝐂𝐨𝐝𝐞 𝟒𝟓𝟏)
+𝐃𝐒𝐀 𝐉𝐨𝐮𝐫𝐧𝐞𝐲 #𝟒𝟕 — 𝐌𝐢𝐧𝐢𝐦𝐮𝐦 𝐂𝐡𝐚𝐧𝐠𝐞 𝐚𝐭 𝐭𝐡𝐞 𝐌𝐚𝐫𝐤𝐞𝐭 (𝐈𝐧𝐟𝐨𝐬𝐲𝐬 𝐒𝐏/𝐃𝐒𝐄 𝐎𝐀)
 
-Continuing our Hashing & Frequency series right after Top K Frequent Elements and Majority Frequency Characters, this problem completes our frequency-grouping trio by rebuilding the string ordered from highest to lowest character frequency.
+Bridging out of our Frequency-Bucket trio with a real Infosys SP/DSE OA (Dec 2026) problem—no exact LeetCode equivalent, so I've attached the problem statement and solution test cases in the slides.
 
-Because every character belongs in a single contiguous block equal to its count, sorting the distinct frequency-map entries and joining `ch * f` pieces avoids quadratic repeated string concatenation.
+You visit `n` market stalls in any order with `c` reusable 1-unit coins and unlimited 5-unit notes. At each stall, after covering multiples of 5, you either pay the remainder `r = p % 5` in coins or overpay with an extra 5-unit note to receive `5 - r` coins back. Goal: minimize total change returned.
 
-𝐌𝐲 𝐀𝐩𝐩𝐫𝐨𝐚𝐜𝐡: 𝐅𝐑𝐄𝐐𝐔𝐄𝐍𝐂𝐘 𝐇𝐀𝐒𝐇 𝐌𝐀𝐏 + 𝐃𝐄𝐒𝐂𝐄𝐍𝐃𝐈𝐍𝐆 𝐒𝐎𝐑𝐓
+𝐌𝐲 𝐀𝐩𝐩𝐫𝐨𝐚𝐜𝐡: 𝐌𝐎𝐃-𝟓 𝐑𝐄𝐌𝐀𝐈𝐍𝐃𝐄𝐑 𝐁𝐔𝐂𝐊𝐄𝐓𝐈𝐍𝐆 + 𝐆𝐑𝐄𝐄𝐃𝐘 𝐑𝐄𝐕𝐄𝐑𝐒𝐄 𝐒𝐖𝐄𝐄𝐏
 
-🔹 𝐂𝐨𝐮𝐧𝐭 𝐜𝐡𝐚𝐫𝐚𝐜𝐭𝐞𝐫 𝐨𝐜𝐜𝐮𝐫𝐫𝐞𝐧𝐜𝐞𝐬: Build a dictionary `freq` mapping each character in `s` to how many times it appears.
+🔹 𝐁𝐮𝐜𝐤𝐞𝐭 𝐛𝐲 𝐫𝐞𝐦𝐚𝐢𝐧𝐝𝐞𝐫 (𝐦𝐨𝐝 𝟓): Count each stall's remainder `r = p % 5` in a fixed 5-slot bucket array `left_overs` and sum the total remainder `total_left`. If `c >= total_left`, return `0` immediately.
 
-🔹 𝐒𝐨𝐫𝐭 𝐞𝐧𝐭𝐫𝐢𝐞𝐬 𝐛𝐲 𝐝𝐞𝐬𝐜𝐞𝐧𝐝𝐢𝐧𝐠 𝐟𝐫𝐞𝐪𝐮𝐞𝐧𝐜𝐲: Sort `freq.items()` using `key=lambda x: -x[1]` so the most frequent characters come first.
+🔹 𝐂𝐨𝐦𝐩𝐮𝐭𝐞 𝐦𝐢𝐧𝐢𝐦𝐮𝐦 𝐨𝐯𝐞𝐫𝐩𝐚𝐲𝐬: Overpaying a stall with `r > 0` saves spending `r` coins and returns `5 - r` coins—a net swing of `5` coins either way. So the minimum required overpays is `ceil((total_left - c) / 5)`.
 
-🔹 𝐑𝐞𝐛𝐮𝐢𝐥𝐝 𝐰𝐢𝐭𝐡 𝐥𝐢𝐬𝐭 𝐣𝐨𝐢𝐧: Append `ch * f` for each `(ch, f)` pair to a list `op` and return `"".join(op)`.
+🔹 𝐒𝐰𝐞𝐞𝐩 𝐛𝐮𝐜𝐤𝐞𝐭𝐬 𝐟𝐫𝐨𝐦 𝟒 𝐝𝐨𝐰𝐧 𝐭𝐨 𝟏: To minimize change returned (`5 - r`), greedily overpay stalls with the largest remainders first—taking `min(left_overs[i], overpays)` from `r = 4` down to `1` and adding `(5 - i) * count`.
 
-𝐓𝐡𝐞 𝐊𝐞𝐲 𝐎𝐛𝐬𝐞𝐫𝐯𝐚𝐭𝐢𝐨𝐧: Sorting only the distinct character entries `k` instead of the full string of length `n` keeps the sort tiny—and when the character set is bounded (like English letters and digits, `k ≤ 62`), sorting effectively takes constant time alongside the linear rebuild.
+𝐓𝐡𝐞 𝐊𝐞𝐲 𝐎𝐛𝐬𝐞𝐫𝐯𝐚𝐭𝐢𝐨𝐧: Because you can visit stalls in any order, doing all chosen overpays first guarantees you always have enough coins to pay the remaining stalls exact—turning a tricky ordering problem into a 5-bucket greedy count.
 
 𝐂𝐨𝐦𝐩𝐥𝐞𝐱𝐢𝐭𝐲 𝐀𝐧𝐚𝐥𝐲𝐬𝐢𝐬:
-• Time Complexity: O(n + k log k) — O(n) to count and build the output, O(k log k) to sort `k` distinct characters (simplifies to O(n) for a fixed alphabet).
-• Auxiliary Space: O(n) — for the output list buffer (plus O(k) for `freq` and `sorted_chs`).
+• Time Complexity: O(n) — single pass to fill the 5 remainder buckets, followed by at most 4 loop iterations.
+• Auxiliary Space: O(1) — only a fixed 5-element array and counters.
 
-#Python #DSA #LeetCode #HashMap #Sorting #Strings #ProblemSolving #Coding #LearningInPublic
+#Python #DSA #Infosys #Greedy #ModularArithmetic #ProblemSolving #InterviewPrep #LearningInPublic
 ```
 
 ---
 
-## 2. Media-Verified DSA Journey Publication Ledger (`#1` to `#46`)
+## 2. Media-Verified DSA Journey Publication Ledger (`#1` to `#47`)
 
 | Post # | Date | Problem / Exercise | Media File | Pattern Batch | Status |
 |---:|---|---|---|---|---|
@@ -79,8 +79,9 @@ Because every character belongs in a single contiguous block equal to its count,
 | 42 | Dec 16 | LC 992 — Subarrays with K Different Integers *(HashedIn Interview)* | `dsa42_20261216_155756.jpg` | Sliding Window (Batch 2 Capstone) | Published |
 | 43 | Dec 17 | LC 128 — Longest Consecutive Sequence | `dsa43_20261217_124126.jpg` | Hashing / Frequency (Batch 3 Start) | Published |
 | 44 | Dec 18 | LC 347 — Top K Frequent Elements | `dsa44_20261218_152947.jpg` | Hashing / Bucket Sort | Published |
-| 45 | Dec 21 | LC 3692 — Majority Frequency Characters *(Refreshed)* | `dsa45` *(pending upload to `Media/DSA/`)* | Hashing / Frequency | **Published (confirmed Dec 21)** |
-| **46** | **Dec 21** | **LC 451 — Sort Characters By Frequency** | **Pending (`dsa46`)** | **Hashing / Frequency Sorting** | **Accepted & Draft Ready (Today)** |
+| 45 | Dec 21 | LC 3692 — Majority Frequency Characters *(Refreshed)* | `dsa45` *(pending upload to `Media/DSA/`)* | Hashing / Frequency | Published |
+| 46 | Dec 21* | LC 451 — Sort Characters By Frequency | `dsa46` *(confirm date/file)* | Hashing / Frequency Sorting | **Published (confirmed Dec 24)** |
+| **47** | **Dec 24** | **Termux `infosys_interview_2` — Minimum Change at the Market** | **Pending (`dsa47`: `.md` + `.py` ss)** | **Greedy / Mod-5 Remainder Buckets** | **Draft Ready (Today)** |
 
 *(Note: Termux `tcs2.py` was skipped on Dec 17, so Batch 2 closed cleanly at `#42`.)*
 

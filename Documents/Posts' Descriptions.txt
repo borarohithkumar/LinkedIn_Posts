@@ -894,3 +894,22 @@ If a character appears 5 times, all 5 occurrences need to stay together. How can
 Sorting only the 𝒌 distinct characters avoids sorting all 𝒏 positions. This gives 𝐎(𝐧 + 𝐤 𝐥𝐨𝐠 𝐤) 𝐭𝐢𝐦𝐞 and 𝐎(𝐧) 𝐚𝐮𝐱𝐢𝐥𝐢𝐚𝐫𝐲 𝐬𝐩𝐚𝐜𝐞 for the frequency map, sorted entries, and output construction. With the character set bounded to 62 characters, the time simplifies to 𝐎(𝐧).
 
 #Python #DSA #LeetCode #HashMap #Sorting #ProblemSolving #Coding #LearningInPublic
+
+Rohith Kumar:
+𝐃𝐒𝐀 𝐉𝐨𝐮𝐫𝐧𝐞𝐲 #𝟒𝟕 — 𝐌𝐢𝐧𝐢𝐦𝐮𝐦 𝐂𝐡𝐚𝐧𝐠𝐞 𝐚𝐭 𝐭𝐡𝐞 𝐌𝐚𝐫𝐤𝐞𝐭 (𝐈𝐧𝐟𝐨𝐬𝐲𝐬 𝐒𝐏/𝐃𝐒𝐄)
+
+This question came up in a friend's recent Infosys SP/DSE interview process, as part of a four-question coding assessment covering Easy, Medium, Hard, and Complex levels.
+
+My first instinct was to try different stall orders—even brute-forcing permutations 😅. But do we really need to explore every possible order to minimize the change?
+
+𝐌𝐲 𝐀𝐩𝐩𝐫𝐨𝐚𝐜𝐡: 𝐌𝐎𝐃-𝟓 𝐑𝐄𝐌𝐀𝐈𝐍𝐃𝐄𝐑 𝐁𝐔𝐂𝐊𝐄𝐓𝐒 + 𝐆𝐑𝐄𝐄𝐃𝐘 𝐑𝐄𝐕𝐄𝐑𝐒𝐄 𝐒𝐖𝐄𝐄𝐏
+
+🔹 𝐁𝐮𝐜𝐤𝐞𝐭 𝐩𝐫𝐢𝐜𝐞 𝐫𝐞𝐦𝐚𝐢𝐧𝐝𝐞𝐫𝐬: Count each 𝒑𝒓𝒊𝒄𝒆 % 5 in 𝒍𝒆𝒇𝒕_𝒐𝒗𝒆𝒓𝒔 = [0] * 5, while summing the remainders into 𝒕𝒐𝒕𝒂𝒍_𝒍𝒆𝒇𝒕. If 𝒄 >= 𝒕𝒐𝒕𝒂𝒍_𝒍𝒆𝒇𝒕, no overpayment is needed.
+
+🔹 𝐂𝐚𝐥𝐜𝐮𝐥𝐚𝐭𝐞 𝐫𝐞𝐪𝐮𝐢𝐫𝐞𝐝 𝐨𝐯𝐞𝐫𝐩𝐚𝐲𝐬: Find the minimum number of stalls to overpay using 𝒐𝒗𝒆𝒓𝒑𝒂𝒚𝒔 = (𝒕𝒐𝒕𝒂𝒍_𝒍𝒆𝒇𝒕 - 𝒄 + 4) // 5 (ceiling division).
+
+🔹 𝐒𝐞𝐥𝐞𝐜𝐭 𝐥𝐚𝐫𝐠𝐞𝐫 𝐫𝐞𝐦𝐚𝐢𝐧𝐝𝐞𝐫𝐬 𝐟𝐢𝐫𝐬𝐭: Sweep from remainder 4 down to 1. Overpay up to 𝒎𝒊𝒏(𝒍𝒆𝒇𝒕_𝒐𝒗𝒆𝒓𝒔[𝒊], 𝒐𝒗𝒆𝒓𝒑𝒂𝒚𝒔) stalls in each bucket, adding (5 - 𝒊) * 𝒎𝒊𝒏_𝒐𝒗𝒆𝒓𝒑𝒂𝒚𝒔 to 𝒎𝒊𝒏_𝒄𝒉𝒂𝒏𝒈𝒆.
+
+Each overpay improves the available coin balance by exactly 5, regardless of the remainder. So the number of overpays is fixed; choosing larger remainders first minimizes the total change received. A single pass and a fixed four-bucket sweep give 𝐎(𝐧) 𝐭𝐢𝐦𝐞 and 𝐎(𝟏) 𝐚𝐮𝐱𝐢𝐥𝐢𝐚𝐫𝐲 𝐬𝐩𝐚𝐜𝐞.
+
+#Python #DSA #Infosys #GreedyAlgorithms #ModularArithmetic #RemainderBuckets #InterviewPrep #ProblemSolving #Coding #LearningInPublic
