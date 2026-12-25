@@ -1,5 +1,5 @@
 # 01 — Master Learning & Category Tracker
-**Reconciled Date:** December 24, 2026 | **Accepted IDs:** `162 / 4151` (**Exact Match!** — `101` Recent + `61` Historical; `LC 493` excluded until Accepted)
+**Reconciled Date:** December 25, 2026 | **Accepted IDs:** `162 / 4151` (`101` Recent + `61` Historical) | **Roadmap To-Do Backlog:** `21` unaccepted IDs (tracked separately in `03_Pattern_Batch_Roadmap.md`)
 
 ---
 
@@ -63,7 +63,7 @@
 | 424 | Longest Repeating Character Replacement | Med | Recent (Refreshed Dec 14) | Variable Window + Max Freq | Published (#41) |
 | 992 | Subarrays with K Different Integers | Hard | Recent (Re-solved Dec 16) | AtMost(K) - AtMost(K-1) Distinct Frequency Window | Published (#42 — HashedIn Interview) |
 | 560 | Subarray Sum Equals K | Med | Recent | Running Prefix Sum + HashMap | Published (#15) |
-| 1109 | Corporate Flight Bookings | Med | Recent (Added Dec 17 — Accepted) | Difference Array Range Addition + Prefix Sum | Post Candidate (Batch 6 #64) |
+| 1109 | Corporate Flight Bookings | Med | Recent (Added Dec 17 — Accepted) | Difference Array Range Addition + Prefix Sum | Post Candidate (Batch 6 #76) |
 
 ### E. Hashing, Frequency & Matrix Validation (10 Problems — Batch 3 Active!)
 | ID | Problem | Diff | Recency | Sub-Pattern | Post Status |
@@ -76,8 +76,8 @@
 | 347 | Top K Frequent Elements | Med | Recent (Re-solved Dec 18) | Frequency Map + Frequency Bucket Sort | Published (#44 — Dec 18) |
 | 3692 | Majority Frequency Characters | Easy | Recent (Refreshed Dec 21) | Frequency-Bucket Character Grouping + Tie-Breaker | Published (#45 — Dec 21) |
 | 451 | Sort Characters By Frequency | Med | Recent (Added Dec 21) | Frequency HashMap + Descending Sort + String Join | Published (#46 — confirmed Dec 24) |
-| 36 | Valid Sudoku | Med | Recent (Added Dec 07) | Row/Col/3x3 Sub-box HashSet Validation | **Next in Batch (#48)** |
-| 169 | Majority Element | Easy | Historical (Relearn) | Boyer-Moore Majority Vote | **Batch 3 Candidate (#49 — Relearn)** |
+| 36 | Valid Sudoku | Med | **Recent (Re-solved Dec 25)** | Row/Col/3x3 Sub-box HashSet Validation | **Draft Ready (#48 — Today)** |
+| 169 | Majority Element | Easy | Historical (Relearn) | Boyer-Moore Majority Vote | **Next in Batch (#49 — Relearn)** |
 
 ### F. Linked Lists & LRU Design (8 Problems)
 | ID | Problem | Diff | Recency | Sub-Pattern | Post Status |
@@ -175,16 +175,17 @@
 | `maxsubspass.py` | Maximum Subjects Passed | Greedy / Sorting | Published (#3, w/ LC 1833) |
 | `icsl_1.py` | ICSL/HirePro Desk-Processing | Binary Search on Answer | Published (#20, w/ LC 2187) |
 | `infosys_easy.py` | Food Stamps *(prompt in PDF)* | Binary Search on Answer | Published (#22, w/ LC 1648) |
-| `infosys_interview_2_q.md` + `_sol.py` | **Minimum Change at the Market** *(Infosys SP/DSE OA Dec 2026)* | Greedy / Mod-5 Remainder Buckets | **Draft Ready (#47 — Today, Dec 24)** |
-| `hackerank_q.md` + `_sol.py` | Password Validation *(HackerRank SDE Intern AI Interview)* | Strings + Trie (`BannedWordsTrie`) | **Queued (#63 — Batch 6, after LC 208)** |
-| `infosys_complex.py` | Layered-Graph Max-Score Path *(no `.md` prompt yet; `K` unused)* | Graphs / Backtracking DFS | **Queued (#74 — Batch 7)** |
-| `google_q.md` + `_sol.py` | Maximum Journey Sum *(Google SWE Intern OA)* | DP — 1D Jump `{1,3,5}`, O(1) rolling | **Queued (#77 — Batch 8)** |
-| `infosys_interview_1_q.md` + `_sol.py` | Group Canoe – Min Weight Diff *(Infosys SP/DSE OA Dec 2026)* | DP — Grouped 0/1 Knapsack (1D) | **Queued (#81 — Batch 8)** |
-| `infosys_cooked_q.md` + `_sol.py` | Min Cost to Reach End in K Jumps *(Infosys SP L3 21 LPA Nov 2026)* | DP — Bounded-K Jump DP (CHT follow-up) | **Queued (#87 — Batch 8)** |
-| `infosys_interview_3_q.md` + `_sol.py` | Family Photo *(Infosys SP/DSE OA Dec 2026)* | Sorting + Prefix Max + Binary Search | **Queued (#91 — Batch 9)** |
-| `infosys_medium.py` | MSS With Swaps *(prompt in PDF)* | Heaps + Subarray Optimization | **Queued (#92 — Batch 9, lazy-skip)** |
-| `tcs12.py` | Adjacent Swaps / Inversion Count | Sorting / Inversion Count | **Queued (#95 — Batch 9, lazy-skip)** |
-| `infosys_hard.py` | Lock & Parity *(prompt in PDF)* | Sorting + Parity Grouping + Min Diff | **Queued (#97 — Batch 9, lazy-skip)** |
+| `infosys_interview_2_q.md` + `_sol.py` | **Minimum Change at the Market** *(Infosys SP/DSE OA Dec 2026)* | Greedy / Mod-5 Remainder Buckets | **Published (#47 — Dec 24)** |
+| *(LeetCode only — no local file)* | **Smallest Sufficient Team** *(`infosys_interview_4` = **LC 1125**, Hard)* | DP — Bitmask / Set Cover | **To-Do / Queued (#97 — Batch 9)** |
+| `hackerank_q.md` + `_sol.py` | Password Validation *(HackerRank SDE Intern AI Interview)* | Strings + Trie (`BannedWordsTrie`) | **Queued (#75 — Batch 6, after LC 208)** |
+| `infosys_complex.py` | Layered-Graph Max-Score Path *(no `.md` prompt yet; `K` unused)* | Graphs / Backtracking DFS | **Queued (#86 — Batch 7)** |
+| `google_q.md` + `_sol.py` | Maximum Journey Sum *(Google SWE Intern OA)* | DP — 1D Jump `{1,3,5}`, O(1) rolling | **Queued (#92 — Batch 9)** |
+| `infosys_interview_1_q.md` + `_sol.py` | Group Canoe – Min Weight Diff *(Infosys SP/DSE OA Dec 2026)* | DP — Grouped 0/1 Knapsack (1D) | **Queued (#96 — Batch 9)** |
+| `infosys_cooked_q.md` + `_sol.py` | Min Cost to Reach End in K Jumps *(Infosys SP L3 21 LPA Nov 2026)* | DP — Bounded-K Jump DP (CHT follow-up) | **Queued (#103 — Batch 9)** |
+| `infosys_interview_3_q.md` + `_sol.py` | Family Photo *(Infosys SP/DSE OA Dec 2026)* | Sorting + Prefix Max + Binary Search | **Queued (#108 — Batch 10)** |
+| `infosys_medium.py` | MSS With Swaps *(prompt in PDF)* | Heaps + Subarray Optimization | **Queued (#113 — Batch 10, lazy-skip)** |
+| `tcs12.py` | Adjacent Swaps / Inversion Count | Sorting / Inversion Count | **Queued (#115 — Batch 10, lazy-skip)** |
+| `infosys_hard.py` | Lock & Parity *(prompt in PDF)* | Sorting + Parity Grouping + Min Diff | **Queued (#118 — Batch 10, lazy-skip)** |
 | `tcs2.py` | Repeated Transaction Detection | HashMap + Sliding Time Window | **Skipped (Dec 17)** |
 | `tcs1.py` & `tcs11.py` | Basic Lookup / Conditional Slabs | Basic Warm-ups | **Lazy-Skip** |
 | `Infosys Sample Qs (4).pdf` | Archive PDF (`Food Stamps`, `MSS With Swaps`, `Lock & Parity`) | Reference Archive | Verified PDF archive |
@@ -198,6 +199,20 @@
 * **`dbms/` (`17` files):** `dbms/db/` (`join1.db`, `sql1–4.db`, `subq1–2.db`, `sql.java`) and `dbms/sql/` (`csubq1.db`, `csubq1.sql`, `join1.sql`, `sql1–4.sql`, `subq1–2.sql`).
 * **`wa-bot/` (`1` file):** `wa-bot/bot.js`.
 * **Root (`9` files):** `init.lua`, `js.js`, `.zshrc`, `.zsh_history`, `confidential.txt`, `confident.bmp`, `google.bmp`, `google.jpg`, `google.png`.
+
+---
+
+### D. Roadmap To-Do Backlog (21 Unaccepted LeetCode Targets — Dec 25 Reconciliation)
+*Tracked separately from the 162 Accepted CSV until solved and submitted.*
+* **Linked Lists / Fast & Slow (1):** `LC 287` (Find the Duplicate Number — `#54`)
+* **Monotonic Stack & Deque (3):** `LC 496` (`#61`), `LC 739` (`#62`), `LC 239` (`#63`)
+* **Binary Trees (5):** `LC 104` (`#64`), `LC 102` (`#66`), `LC 543` (`#68`), `LC 98` (`#69`), `LC 236` (`#70`)
+* **Graphs (3):** `LC 994` (`#87`), `LC 207` (`#88`), `LC 743` (`#89`)
+* **Dynamic Programming (2):** `LC 1125` (*`infosys_interview_4`*, Hard Bitmask DP — `#97`), `LC 1143` (LCS — `#106`)
+* **BS on Answer + Greedy (1):** `LC 2616` (`#109`)
+* **Heaps & Divide & Conquer (2):** `LC 973` (`#110`), `LC 493` (*Reverse Pairs*, failed/retry — `#116`)
+* **Intervals & Greedy (3):** `LC 729` (`#119`), `LC 763` (`#121`), `LC 134` (`#122`)
+* **Strings / Pattern Matching (1):** `LC 28` (naive -> KMP — `#129`)
 
 ---
 

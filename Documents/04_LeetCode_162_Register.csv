@@ -1,4 +1,5 @@
 ID,Title,Difficulty,Domain,Primary_Pattern,Sub_Pattern,Recency_Status,Post_Eligibility,Notes
+36,Valid Sudoku,Med.,DSA,Hashing / Matrix Validation,"Row, Column & 3x3 Sub-box HashSet Validation",Recent (Added Dec 07 + Re-solved Dec 25),Post Eligible,Accepted (Dec 25) & Draft Ready for DSA #48 (Today — Batch 3)
 451,Sort Characters By Frequency,Med.,DSA,Hashing / Frequency Sorting,Frequency HashMap + Descending Sort + String Join,Recent (Added Dec 21),Post Eligible,Published (#46 — confirmed Dec 24)
 3692,Majority Frequency Characters,Easy,DSA,Hashing / Frequency,Frequency-Bucket Character Grouping + Tie-Breaker,"Recent (Refreshed Dec 21, 2026)",Post Eligible,Published (#45 — Dec 21)
 347,Top K Frequent Elements,Med.,DSA,Hashing / Bucket Sort,Frequency Map + Frequency Bucket Sort,Recent (<= LC 125 + Re-solved Dec 18),Post Eligible,"Published (#44 — drafted Dec 18, confirmed Dec 21)"
@@ -20,7 +21,6 @@ ID,Title,Difficulty,Domain,Primary_Pattern,Sub_Pattern,Recency_Status,Post_Eligi
 746,Min Cost Climbing Stairs,Easy,DSA,Dynamic Programming,1D Min-Cost Staircase DP,Recent (Added Dec 07),Post Eligible,New Addition (Dec 07) — 1D DP Batch (pairs with LC 70)
 64,Minimum Path Sum,Med.,DSA,Dynamic Programming,2D Grid Minimum Path Sum DP,Recent (Added Dec 03),Post Eligible,New Addition (Dec 03) — 2D Grid DP Batch (pairs with LC 62)
 208,Implement Trie (Prefix Tree),Med.,DSA,Trees / Trie Design,Prefix Tree Node Insertion & Prefix Lookup,Recent (Added Dec 07),Post Eligible,New Addition (Dec 07) — Trees & Design Batch
-36,Valid Sudoku,Med.,DSA,Hashing / Matrix Validation,"Row, Column & 3x3 Sub-box HashSet Validation",Recent (Added Dec 07),Post Eligible,New Addition (Dec 07) — Hashing & Matrix Batch
 125,Valid Palindrome,Easy,DSA,Two Pointers,Converging String Palindrome,Recent (<= LC 125 + Re-solved Dec 03),Post Eligible,Published (#34 — Dec 03)
 977,Squares of a Sorted Array,Easy,DSA,Two Pointers,Converging Absolute-Value Merge,"Recent (Refreshed Dec 03, 2026)",Post Eligible,Published (#35 — Dec 04)
 15,3Sum,Med.,DSA,Two Pointers,Sorting + Converging Triplet Sum,Recent (<= LC 125),Post Eligible,Published (#33 — Dec 02)
