@@ -913,3 +913,20 @@ My first instinct was to try different stall orders—even brute-forcing permuta
 Each overpay improves the available coin balance by exactly 5, regardless of the remainder. So the number of overpays is fixed; choosing larger remainders first minimizes the total change received. A single pass and a fixed four-bucket sweep give 𝐎(𝐧) 𝐭𝐢𝐦𝐞 and 𝐎(𝟏) 𝐚𝐮𝐱𝐢𝐥𝐢𝐚𝐫𝐲 𝐬𝐩𝐚𝐜𝐞.
 
 #Python #DSA #Infosys #GreedyAlgorithms #ModularArithmetic #RemainderBuckets #InterviewPrep #ProblemSolving #Coding #LearningInPublic
+
+Rohith Kumar:
+𝐃𝐒𝐀 𝐉𝐨𝐮𝐫𝐧𝐞𝐲 #𝟒𝟖 — 𝐕𝐚𝐥𝐢𝐝 𝐒𝐮𝐝𝐨𝐤𝐮 (𝐋𝐞𝐞𝐭𝐂𝐨𝐝𝐞 𝟑𝟔)
+
+A digit can be valid in its row and column but still duplicate another digit in its 3×3 sub-box. How can we check all three constraints while 𝐯𝐢𝐬𝐢𝐭𝐢𝐧𝐠 𝐞𝐚𝐜𝐡 𝐜𝐞𝐥𝐥 𝐨𝐧𝐥𝐲 𝐨𝐧𝐜𝐞?
+
+𝐌𝐲 𝐀𝐩𝐩𝐫𝐨𝐚𝐜𝐡: 𝐒𝐈𝐍𝐆𝐋𝐄-𝐏𝐀𝐒𝐒 𝐇𝐀𝐒𝐇 𝐒𝐄𝐓𝐒 (𝐑𝐎𝐖𝐒, 𝐂𝐎𝐋𝐒 & 𝟑×𝟑 𝐁𝐎𝐗𝐄𝐒)
+
+🔹 𝐓𝐫𝐚𝐜𝐤 𝐭𝐡𝐫𝐞𝐞 𝐠𝐫𝐨𝐮𝐩𝐬 𝐨𝐟 𝟗 𝐬𝐞𝐭𝐬: Initialize 𝒓𝒐𝒘𝒔, 𝒄𝒐𝒍𝒔, and 𝒃𝒐𝒙𝒆𝒔, each containing 9 empty hash sets to track digits in their respective groups.
+
+🔹 𝐌𝐚𝐩 𝐞𝐚𝐜𝐡 𝐜𝐞𝐥𝐥 𝐭𝐨 𝐢𝐭𝐬 𝐬𝐮𝐛-𝐛𝐨𝐱: Think of the board as a 3×3 grid of sub-boxes. 𝒊 // 3 identifies the row of boxes, and 𝒋 // 3 identifies the column of boxes. Multiplying the row index by 3 and adding the column gives the 𝒖𝒏𝒊𝒒𝒖𝒆 𝒃𝒐𝒙 𝒊𝒏𝒅𝒆𝒙: 𝒌 = (𝒊 // 3) * 3 + 𝒋 // 3.
+
+🔹 𝐂𝐡𝐞𝐜𝐤 & 𝐫𝐞𝐜𝐨𝐫𝐝: If the digit already exists in 𝒓𝒐𝒘𝒔[𝒊], 𝒄𝒐𝒍𝒔[𝒋], or 𝒃𝒐𝒙𝒆𝒔[𝒌], return 𝑭𝒂𝒍𝒔𝒆. Otherwise, add it to all three sets.
+
+Each cell is checked once, with its digit tracked simultaneously in its row, column, and sub-box. For the fixed 9×9 board, this gives 𝐎(𝟏) 𝐭𝐢𝐦𝐞 and 𝐎(𝟏) 𝐚𝐮𝐱𝐢𝐥𝐢𝐚𝐫𝐲 𝐬𝐩𝐚𝐜𝐞 (both become O(N²) for an N×N board).
+
+#Python #DSA #LeetCode #Matrix #HashSet #ProblemSolving #Coding #LearningInPublic

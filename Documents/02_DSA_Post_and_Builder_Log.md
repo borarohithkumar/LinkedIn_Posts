@@ -1,37 +1,37 @@
 # 02 — DSA Post & Builder's Log
-**Last Updated:** December 24, 2026 | **Published Count:** `46` DSA Posts + `1` Builder's Log
+**Last Updated:** December 25, 2026 | **Published Count:** `47` DSA Posts + `1` Builder's Log
 
 ---
 
-## 1. Ready-to-Publish Draft: DSA Journey #47 (Today — Dec 24 — OA Bridge Post)
+## 1. Ready-to-Publish Draft: DSA Journey #48 (Today — Dec 25 — Batch 3)
 
 ```text
-𝐃𝐒𝐀 𝐉𝐨𝐮𝐫𝐧𝐞𝐲 #𝟒𝟕 — 𝐌𝐢𝐧𝐢𝐦𝐮𝐦 𝐂𝐡𝐚𝐧𝐠𝐞 𝐚𝐭 𝐭𝐡𝐞 𝐌𝐚𝐫𝐤𝐞𝐭 (𝐈𝐧𝐟𝐨𝐬𝐲𝐬 𝐒𝐏/𝐃𝐒𝐄 𝐎𝐀)
+𝐃𝐒𝐀 𝐉𝐨𝐮𝐫𝐧𝐞𝐲 #𝟒𝟖 — 𝐕𝐚𝐥𝐢𝐝 𝐒𝐮𝐝𝐨𝐤𝐮 (𝐋𝐞𝐞𝐭𝐂𝐨𝐝𝐞 𝟑𝟔)
 
-Bridging out of our Frequency-Bucket trio with a real Infosys SP/DSE OA (Dec 2026) problem—no exact LeetCode equivalent, so I've attached the problem statement and solution test cases in the slides.
+Returning to Batch 3 (Hashing, Frequency & Matrix Validation) with Valid Sudoku—checking all row, column, and 3×3 sub-box constraints in a single pass.
 
-You visit `n` market stalls in any order with `c` reusable 1-unit coins and unlimited 5-unit notes. At each stall, after covering multiples of 5, you either pay the remainder `r = p % 5` in coins or overpay with an extra 5-unit note to receive `5 - r` coins back. Goal: minimize total change returned.
+Scanning each row, column, and sub-grid separately repeats work three times. Mapping every cell `(i, j)` directly to its 3×3 box index lets us validate all three constraints simultaneously using hash sets.
 
-𝐌𝐲 𝐀𝐩𝐩𝐫𝐨𝐚𝐜𝐡: 𝐌𝐎𝐃-𝟓 𝐑𝐄𝐌𝐀𝐈𝐍𝐃𝐄𝐑 𝐁𝐔𝐂𝐊𝐄𝐓𝐈𝐍𝐆 + 𝐆𝐑𝐄𝐄𝐃𝐘 𝐑𝐄𝐕𝐄𝐑𝐒𝐄 𝐒𝐖𝐄𝐄𝐏
+𝐌𝐲 𝐀𝐩𝐩𝐫𝐨𝐚𝐜𝐡: 𝐒𝐈𝐍𝐆𝐋𝐄-𝐏𝐀𝐒𝐒 𝐇𝐀𝐒𝐇 𝐒𝐄𝐓𝐒 (𝐑𝐎𝐖𝐒, 𝐂𝐎𝐋𝐒 & 𝟑×𝟑 𝐁𝐎𝐗𝐄𝐒)
 
-🔹 𝐁𝐮𝐜𝐤𝐞𝐭 𝐛𝐲 𝐫𝐞𝐦𝐚𝐢𝐧𝐝𝐞𝐫 (𝐦𝐨𝐝 𝟓): Count each stall's remainder `r = p % 5` in a fixed 5-slot bucket array `left_overs` and sum the total remainder `total_left`. If `c >= total_left`, return `0` immediately.
+🔹 𝐓𝐫𝐚𝐜𝐤 𝐭𝐡𝐫𝐞𝐞 𝐠𝐫𝐨𝐮𝐩𝐬 𝐨𝐟 𝟗 𝐬𝐞𝐭𝐬: Initialize `rows`, `cols`, and `boxes`, each holding 9 empty hash sets—one per row, column, and 3×3 sub-box.
 
-🔹 𝐂𝐨𝐦𝐩𝐮𝐭𝐞 𝐦𝐢𝐧𝐢𝐦𝐮𝐦 𝐨𝐯𝐞𝐫𝐩𝐚𝐲𝐬: Overpaying a stall with `r > 0` saves spending `r` coins and returns `5 - r` coins—a net swing of `5` coins either way. So the minimum required overpays is `ceil((total_left - c) / 5)`.
+🔹 𝐌𝐚𝐩 𝐞𝐚𝐜𝐡 𝐜𝐞𝐥𝐥 𝐭𝐨 𝐢𝐭𝐬 𝐬𝐮𝐛-𝐛𝐨𝐱: Skip empty cells (`'.'`), then compute the sub-box index with `k = (i // 3) * 3 + j // 3` to uniquely identify boxes `0` through `8`.
 
-🔹 𝐒𝐰𝐞𝐞𝐩 𝐛𝐮𝐜𝐤𝐞𝐭𝐬 𝐟𝐫𝐨𝐦 𝟒 𝐝𝐨𝐰𝐧 𝐭𝐨 𝟏: To minimize change returned (`5 - r`), greedily overpay stalls with the largest remainders first—taking `min(left_overs[i], overpays)` from `r = 4` down to `1` and adding `(5 - i) * count`.
+🔹 𝐕𝐚𝐥𝐢𝐝𝐚𝐭𝐞 & 𝐫𝐞𝐜𝐨𝐫𝐝 𝐢𝐧 𝐨𝐧𝐞 𝐩𝐚𝐬𝐬: If the digit already appears in `rows[i]`, `cols[j]`, or `boxes[k]`, return `False` immediately; otherwise add it to all three sets.
 
-𝐓𝐡𝐞 𝐊𝐞𝐲 𝐎𝐛𝐬𝐞𝐫𝐯𝐚𝐭𝐢𝐨𝐧: Because you can visit stalls in any order, doing all chosen overpays first guarantees you always have enough coins to pay the remaining stalls exact—turning a tricky ordering problem into a 5-bucket greedy count.
+𝐓𝐡𝐞 𝐊𝐞𝐲 𝐎𝐛𝐬𝐞𝐫𝐯𝐚𝐭𝐢𝐨𝐧: Integer division `(i // 3) * 3 + j // 3` flattens 2D block coordinates cleanly into a single 1D index—turning three separate validation passes into one clean loop.
 
 𝐂𝐨𝐦𝐩𝐥𝐞𝐱𝐢𝐭𝐲 𝐀𝐧𝐚𝐥𝐲𝐬𝐢𝐬:
-• Time Complexity: O(n) — single pass to fill the 5 remainder buckets, followed by at most 4 loop iterations.
-• Auxiliary Space: O(1) — only a fixed 5-element array and counters.
+• Time Complexity: O(1) — fixed 9×9 board (81 cells max); generalizes to O(N²) for an N×N Sudoku grid.
+• Auxiliary Space: O(1) — 27 sets capped at 9 digits each; generalizes to O(N²).
 
-#Python #DSA #Infosys #Greedy #ModularArithmetic #ProblemSolving #InterviewPrep #LearningInPublic
+#Python #DSA #LeetCode #HashSet #Matrix #Arrays #ProblemSolving #Coding #LearningInPublic
 ```
 
 ---
 
-## 2. Media-Verified DSA Journey Publication Ledger (`#1` to `#47`)
+## 2. Media-Verified DSA Journey Publication Ledger (`#1` to `#48`)
 
 | Post # | Date | Problem / Exercise | Media File | Pattern Batch | Status |
 |---:|---|---|---|---|---|
@@ -81,7 +81,8 @@ You visit `n` market stalls in any order with `c` reusable 1-unit coins and unli
 | 44 | Dec 18 | LC 347 — Top K Frequent Elements | `dsa44_20261218_152947.jpg` | Hashing / Bucket Sort | Published |
 | 45 | Dec 21 | LC 3692 — Majority Frequency Characters *(Refreshed)* | `dsa45` *(pending upload to `Media/DSA/`)* | Hashing / Frequency | Published |
 | 46 | Dec 21* | LC 451 — Sort Characters By Frequency | `dsa46` *(confirm date/file)* | Hashing / Frequency Sorting | **Published (confirmed Dec 24)** |
-| **47** | **Dec 24** | **Termux `infosys_interview_2` — Minimum Change at the Market** | **Pending (`dsa47`: `.md` + `.py` ss)** | **Greedy / Mod-5 Remainder Buckets** | **Draft Ready (Today)** |
+| 47 | Dec 24 | Termux `infosys_interview_2` — Minimum Change at the Market | `dsa47` *(pending upload)* | Greedy / Mod-5 Remainder Buckets | **Published (confirmed Dec 25)** |
+| **48** | **Dec 25** | **LC 36 — Valid Sudoku** | **Pending (`dsa48`)** | **Hashing / Matrix Validation** | **Accepted & Draft Ready (Today)** |
 
 *(Note: Termux `tcs2.py` was skipped on Dec 17, so Batch 2 closed cleanly at `#42`.)*
 
